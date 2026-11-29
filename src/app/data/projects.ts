@@ -32,7 +32,7 @@ export interface ProjectItem {
 }
 
 export const DEFAULT_PROJECT_DETAIL_COPY =
-  'Akan diisi saat konten asli ditambahkan.';
+  'Test';
 
 export const PROJECTS: ProjectItem[] = [
   {
