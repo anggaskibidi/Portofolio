@@ -34,8 +34,8 @@ export interface ProfileConfig {
 export const PROFILE: ProfileConfig = {
   brandName: 'Angga Subekti',
   footerBrand: 'angga.',
-  // avatarUrl: '/images/pp-angga.jpg',
-  // avatarAlt: 'Foto profil Angga',
+   avatarUrl: '/images/pp.png',
+   avatarAlt: 'Foto profil',
   heroGreeting: 'Hey, I’m',
   heroName: 'Angga.',
   heroStatus: 'Sedang membangun portfolio ini',
