@@ -5,7 +5,7 @@ import type {ThemeMode} from '../utils/theme';
 
 interface HeaderProps {
   theme: ThemeMode;
-  onToggleTheme: () => void;
+  onToggleTheme: (originElement?: HTMLElement | null) => void;
   instantHeader: boolean;
 }
 
@@ -46,17 +46,15 @@ export function Header({theme, onToggleTheme, instantHeader}: HeaderProps) {
           type="button"
           className="ib"
           id="theme"
-          onClick={onToggleTheme}
+          onClick={(event) => onToggleTheme(event.currentTarget)}
           aria-label={
             theme === 'dark' ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'
           }
           title={theme === 'dark' ? 'Tema terang' : 'Tema gelap'}
         >
-          {theme === 'dark' ? (
-            <Sun size={18} aria-hidden="true" />
-          ) : (
-            <Moon size={18} aria-hidden="true" />
-          )}
+          <span key={theme} className="theme-icon-pop" aria-hidden="true">
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </span>
         </button>
 
         <button
