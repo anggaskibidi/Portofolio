@@ -2,6 +2,27 @@ import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {PROFILE} from '../data/profile';
 import {triggerButtonRipple} from '../utils/ripple';
 
+function normalizeExternalUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) {
+    return '#';
+  }
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+  return `https://${trimmed}`;
+}
+
+function getSocialLabel(url: string): string {
+  if (/tiktok\.com/i.test(url)) {
+    return 'TikTok ↗';
+  }
+  if (/instagram\.com/i.test(url)) {
+    return 'Instagram ↗';
+  }
+  return 'LinkedIn ↗';
+}
+
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -31,6 +52,10 @@ export function ContactSection() {
     }, 1800);
   };
 
+  const githubHref = normalizeExternalUrl(PROFILE.githubUrl);
+  const socialHref = normalizeExternalUrl(PROFILE.linkedinUrl);
+  const socialLabel = getSocialLabel(socialHref);
+
   return (
     <section className="wrap" id="contact">
       <div className="box rv">
@@ -48,7 +73,7 @@ export function ContactSection() {
           <a
             className="btn o"
             id="gh"
-            href={PROFILE.githubUrl}
+            href={githubHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={triggerButtonRipple}
@@ -58,12 +83,12 @@ export function ContactSection() {
           <a
             className="btn o"
             id="li"
-            href={PROFILE.linkedinUrl}
+            href={socialHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={triggerButtonRipple}
           >
-            LinkedIn ↗
+            {socialLabel}
           </a>
         </div>
       </div>

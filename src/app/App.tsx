@@ -20,6 +20,7 @@ import {
   filterAndSortProjects,
   getFeaturedProjects,
 } from './utils/projectFilters';
+import {classifyClickSound, playClickSound} from './utils/sound';
 
 function shouldSkipIntro(): boolean {
   if (typeof window === 'undefined') {
@@ -44,6 +45,19 @@ export default function App() {
 
   const {theme, toggleTheme} = useTheme();
   const {showBackToTop, scrollToTop} = useScrollEffects();
+
+  useEffect(() => {
+    const handleGlobalClick = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      const kind = classifyClickSound(target);
+      if (kind) {
+        playClickSound(kind);
+      }
+    };
+
+    document.addEventListener('click', handleGlobalClick);
+    return () => document.removeEventListener('click', handleGlobalClick);
+  }, []);
 
   useEffect(() => {
     if (skipIntro) {

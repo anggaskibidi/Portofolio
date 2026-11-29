@@ -1,7 +1,54 @@
+@property --sb-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #BCC8AE;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px);
-  overflow-x: hidden;
+  overflow-x: clip;
+  --sb-color: var(--sb-thumb);
+  transition: --sb-color 0.35s ease;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-color) var(--sb-track);
+  }
+}
+
+html.is-scrolling {
+  --sb-color: var(--sb-thumb-active);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sb-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--sb-color);
+  border-radius: 999px;
+  border: 2px solid var(--sb-track);
+  transition: background-color 0.25s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--sb-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--accent);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--sb-track);
 }
 
 body {
@@ -10,7 +57,7 @@ body {
   color: var(--text);
   font: 400 16px/1.65 var(--font-body);
   transition: background 0.4s, color 0.4s;
-  overflow-x: hidden;
+  overflow-x: clip;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -970,3 +1017,182 @@ dialog.project-dialog p {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+/* Mobile / Small Screen Optimizations */
+@media (max-width: 639px) {
+  .wrap {
+    padding: 0 16px;
+  }
+
+  section.wrap {
+    padding: 48px 16px;
+  }
+
+  #home {
+    padding-bottom: 24px;
+  }
+
+  .site-nav {
+    height: 58px;
+  }
+
+  .nav-menu {
+    top: 58px;
+    padding: 8px 16px 14px;
+    box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.35);
+  }
+
+  .nav-menu a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+  }
+
+  .ib {
+    width: 44px;
+    height: 44px;
+  }
+
+  #hero {
+    padding-top: 24px;
+    gap: 28px;
+  }
+
+  .chip {
+    margin-bottom: 14px;
+    font-size: 0.8rem;
+  }
+
+  .lead {
+    font-size: 1rem;
+    margin: 14px 0 22px;
+  }
+
+  .cta .btn {
+    min-height: 44px;
+    padding: 11px 20px;
+    font-size: 0.92rem;
+  }
+
+  .stage {
+    max-width: 270px;
+    margin-top: 6px;
+  }
+
+  .b1 b {
+    font-size: 5rem;
+  }
+
+  .badge {
+    font-size: 0.74rem;
+    padding: 5px 10px;
+  }
+
+  .stage .badge:nth-of-type(1) {
+    left: 0 !important;
+    top: 4% !important;
+  }
+
+  .stage .badge:nth-of-type(2) {
+    right: 0 !important;
+    top: 16% !important;
+  }
+
+  .stage .badge:nth-of-type(3) {
+    left: 0 !important;
+    bottom: 18% !important;
+  }
+
+  .stage .badge:nth-of-type(4) {
+    right: 18% !important;
+    bottom: 0 !important;
+  }
+
+  section h2 {
+    margin-bottom: 20px;
+  }
+
+  .tools[role="group"] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -16px 16px;
+    padding: 2px 16px 6px;
+  }
+
+  .tools[role="group"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fc {
+    min-height: 42px;
+    padding: 8px 15px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .tools input,
+  .tools select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .tools select {
+    flex: 1 1 130px;
+  }
+
+  .card {
+    border-radius: 22px;
+  }
+
+  .thumb {
+    height: 140px;
+  }
+
+  .cb {
+    padding: 16px 16px 18px;
+  }
+
+  .sc {
+    padding: 12px 14px;
+    border-radius: 18px;
+  }
+
+  #contact .box {
+    border-radius: 26px;
+    padding: 28px 20px;
+  }
+
+  #contact .cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-footer {
+    padding: 28px 0 84px;
+  }
+
+  .site-footer .wrap {
+    gap: 14px;
+  }
+
+  .site-footer nav {
+    width: 100%;
+    gap: 14px 20px;
+  }
+
+  dialog.project-dialog {
+    width: calc(100vw - 24px);
+    padding: 20px;
+    border-radius: 22px;
+    max-height: 88dvh;
+  }
+
+  dialog.project-dialog .cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+

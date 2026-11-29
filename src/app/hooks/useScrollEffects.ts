@@ -5,6 +5,7 @@ export function useScrollEffects() {
 
   useEffect(() => {
     let rafId = 0;
+    let idleTimer = 0;
 
     const updateScrollVars = () => {
       const root = document.documentElement;
@@ -18,6 +19,13 @@ export function useScrollEffects() {
     };
 
     const handleScroll = () => {
+      const root = document.documentElement;
+      root.classList.add('is-scrolling');
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        root.classList.remove('is-scrolling');
+      }, 360);
+
       if (rafId) {
         return;
       }
@@ -29,6 +37,8 @@ export function useScrollEffects() {
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      document.documentElement.classList.remove('is-scrolling');
+      window.clearTimeout(idleTimer);
       if (rafId) {
         window.cancelAnimationFrame(rafId);
       }
