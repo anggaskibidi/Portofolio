@@ -39,14 +39,14 @@ export const PROFILE: ProfileConfig = {
     'A student who enjoys building digital experiences through code, design, and creative experiments.',
   aboutHeading: 'Belajar sambil membangun',
   aboutParagraphs: [
-    'Saya Angga, siswa SMK jurusan Rekayasa Perangkat Lunak. Saya tertarik pada teknologi dan kreativitas: dari menulis kode, merancang antarmuka, sampai mengedit video dan mempelajari dasar keamanan siber.',
+    'Saya Angga, siswa SMK Negeri 1 Sudimoro dengan jurusan Rekayasa Perangkat Lunak. Saya tertarik pada teknologi dan kreativitas: dari menulis kode, merancang antarmuka, sampai mengedit video dan mempelajari dasar keamanan siber.',
     'Fokus belajar saat ini: web development dengan React, desain UI/UX, dan dasar cybersecurity.',
   ],
   contactHeading: 'Have an interesting idea? Let’s build something.',
   contactSubtitle: 'Terbuka untuk diskusi, kolaborasi, dan proyek baru.',
-  email: 'emailkamu@example.com',
+  email: 'anggasubekti996@gmail.com',
   githubUrl: 'https://github.com/anggaskibidi',
-  linkedinUrl: 'https://www.linkedin.com/',
+  linkedinUrl: 'tiktok.com/@angga_skibidi',
   floatingBadges: [
     {label: 'React', style: {top: '6%', left: '0', delay: '0s'}},
     {label: 'Figma', style: {top: '20%', right: '-2%', delay: '-2s'}},
