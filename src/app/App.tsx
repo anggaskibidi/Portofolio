@@ -1,4 +1,5 @@
 import {useEffect, useMemo, useState} from 'react';
+import {Analytics} from '@vercel/analytics/react';
 import {AboutSection} from './components/AboutSection';
 import {BackToTop, CursorSpotlight} from './components/BackToTop';
 import {ContactSection} from './components/ContactSection';
@@ -131,6 +132,7 @@ export default function App() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
+      <Analytics />
     </>
   );
 }
