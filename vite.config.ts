@@ -42,7 +42,6 @@ export default defineConfig(({mode}) => {
       assetsDir: 'assets',
       target: 'es2022',
       sourcemap: !isProd,
-      minify: 'esbuild',
       cssMinify: true,
       reportCompressedSize: true,
       rollupOptions: {
