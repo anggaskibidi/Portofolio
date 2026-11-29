@@ -3,6 +3,7 @@ export const CATEGORIES = [
   'UI/UX',
   'Graphic',
   'Video',
+  'Cyber',
   'Experiment',
   'Other',
 ] as const;
