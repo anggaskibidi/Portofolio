@@ -1,5 +1,6 @@
 import {useEffect, useMemo, useState} from 'react';
 import {Analytics} from '@vercel/analytics/react';
+import {SpeedInsights} from '@vercel/speed-insights/react';
 import {AboutSection} from './components/AboutSection';
 import {BackToTop, CursorSpotlight} from './components/BackToTop';
 import {ContactSection} from './components/ContactSection';
@@ -133,6 +134,7 @@ export default function App() {
         onClose={() => setSelectedProject(null)}
       />
       <Analytics />
+      <SpeedInsights />
     </>
   );
 }
