@@ -50,12 +50,12 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 2,
-    title: 'Desain Aplikasi',
-    cat: 'UI/UX',
+    title: 'Hand Tracking',
+    cat: 'Coding',
     date: '2026',
     status: 'Pengembangan',
-    desc: 'Otw',
-    stack: ['Figma'],
+    desc: 'An interactive camera filter application that uses hand tracking via MediaPipe and OpenCV. You can create a "portal" with your fingers, which then applies various engaging filters (Mono, Dual-Tone, Pixelate, Invert, Sepia, Blur, Thermal, Sketch, Glitch, Neon, and Galaxy).',
+    stack: ['Python'],
     feat: true,
   },
   {
@@ -78,12 +78,12 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 5,
-    title: 'Cyber Security',
-    cat: 'Cyber',
+    title: 'Perpus Digital',
+    cat: 'Coding',
     date: '2026',
     status: 'Berkembang',
-    desc: 'Pengembangan',
-    stack: ['Linux', 'Docker'],
+    desc: 'A digital library system designed to connect book catalogs, member services, library management, and AI assistants in one ecosystem.',
+    stack: ['TypeScript', 'HTML','CSS'],
     feat: true,
   },
   {
