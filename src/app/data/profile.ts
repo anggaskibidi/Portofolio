@@ -6,6 +6,8 @@ export interface TimelineItem {
 export interface ProfileConfig {
   brandName: string;
   footerBrand: string;
+  avatarUrl?: string;
+  avatarAlt?: string;
   heroGreeting: string;
   heroName: string;
   heroStatus: string;
@@ -32,6 +34,8 @@ export interface ProfileConfig {
 export const PROFILE: ProfileConfig = {
   brandName: 'Angga Subekti',
   footerBrand: 'angga.',
+  // avatarUrl: '/images/pp-angga.jpg',
+  // avatarAlt: 'Foto profil Angga',
   heroGreeting: 'Hey, I’m',
   heroName: 'Angga.',
   heroStatus: 'Sedang membangun portfolio ini',

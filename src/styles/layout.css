@@ -374,11 +374,25 @@ section h2 {
   background: var(--pale);
   display: grid;
   place-items: center;
+  overflow: hidden;
+}
+
+.b1.has-avatar {
+  border: 3px solid var(--card);
+  box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.35);
 }
 
 .b1 b {
   font: 800 7rem var(--font-display);
   color: var(--primary);
+  animation: spin 50s linear infinite reverse;
+}
+
+.b1 .avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.42;
   animation: spin 50s linear infinite reverse;
 }
 
@@ -551,6 +565,18 @@ section h2 {
   transform: scale(1.15);
 }
 
+.thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s;
+}
+
+.card:hover .thumb-img {
+  transform: scale(1.06);
+}
+
 .cb {
   padding: 18px 20px 22px;
 }
@@ -712,6 +738,13 @@ section h2 {
 
 .sc:hover .ic {
   transform: rotate(360deg);
+}
+
+.ic-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
 }
 
 .sc b {
@@ -915,6 +948,22 @@ dialog.project-dialog h4 {
 dialog.project-dialog p {
   margin: 0;
   color: var(--muted);
+}
+
+.modal-cover {
+  margin-top: 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+}
+
+.modal-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 :focus-visible {

@@ -1,4 +1,4 @@
-import type {CSSProperties} from 'react';
+import {useState, type CSSProperties} from 'react';
 import {PROFILE} from '../data/profile';
 import {triggerButtonRipple} from '../utils/ripple';
 
@@ -12,6 +12,9 @@ const AMBIENT_DOTS = [
 ];
 
 export function Hero() {
+  const [avatarFailed, setAvatarFailed] = useState(false);
+  const showAvatar = Boolean(PROFILE.avatarUrl) && !avatarFailed;
+
   return (
     <section className="wrap" id="home">
       <div className="dots" aria-hidden="true">
@@ -52,20 +55,31 @@ export function Hero() {
         <div
           className="stage rv"
           style={{'--i': 2} as CSSProperties}
-          aria-hidden="true"
+          aria-hidden={!showAvatar}
         >
           <div className="par">
-            <div className="orbit">
+            <div className="orbit" aria-hidden="true">
               <i />
             </div>
-            <div className="blob b1">
-              <b>A</b>
+            <div className={`blob b1${showAvatar ? ' has-avatar' : ''}`}>
+              {showAvatar ? (
+                <img
+                  src={PROFILE.avatarUrl}
+                  alt={PROFILE.avatarAlt ?? PROFILE.brandName}
+                  className="avatar-img"
+                  referrerPolicy="no-referrer"
+                  onError={() => setAvatarFailed(true)}
+                />
+              ) : (
+                <b>A</b>
+              )}
             </div>
-            <div className="blob b2" />
+            <div className="blob b2" aria-hidden="true" />
             {PROFILE.floatingBadges.map((badge) => (
               <span
                 key={badge.label}
                 className="badge"
+                aria-hidden="true"
                 style={
                   {
                     top: badge.style.top,

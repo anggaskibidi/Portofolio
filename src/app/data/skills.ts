@@ -7,6 +7,7 @@ export type SkillLevel =
 export interface SkillItem {
   name: string;
   summary: string;
+  icon?: string;
 }
 
 export interface SkillGroup {

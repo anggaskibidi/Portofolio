@@ -26,6 +26,8 @@ export interface ProjectItem {
   desc: string;
   stack: string[];
   feat?: boolean;
+  image?: string;
+  imageAlt?: string;
   repoUrl?: string;
   demoUrl?: string;
   details?: Partial<ProjectDetails>;

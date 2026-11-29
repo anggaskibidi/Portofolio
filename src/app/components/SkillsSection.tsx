@@ -1,5 +1,30 @@
-import type {CSSProperties} from 'react';
-import {SKILL_GROUPS, getSkillLevel} from '../data/skills';
+import {useState, type CSSProperties} from 'react';
+import {SKILL_GROUPS, type SkillItem, getSkillLevel} from '../data/skills';
+
+function SkillIcon({skill}: {skill: SkillItem}) {
+  const [iconFailed, setIconFailed] = useState(false);
+
+  if (skill.icon && !iconFailed) {
+    return (
+      <div className="ic" aria-hidden="true">
+        <img
+          src={skill.icon}
+          alt=""
+          className="ic-img"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => setIconFailed(true)}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="ic" aria-hidden="true">
+      {skill.name.slice(0, 2)}
+    </div>
+  );
+}
 
 export function SkillsSection() {
   return (
@@ -18,9 +43,7 @@ export function SkillsSection() {
                   className="sc rv"
                   style={{'--i': index} as CSSProperties}
                 >
-                  <div className="ic" aria-hidden="true">
-                    {skill.name.slice(0, 2)}
-                  </div>
+                  <SkillIcon skill={skill} />
                   <div>
                     <b>{skill.name}</b>
                     <small>{skill.summary}</small>

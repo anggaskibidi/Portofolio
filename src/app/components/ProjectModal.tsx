@@ -1,5 +1,5 @@
 import {X} from 'lucide-react';
-import {useEffect, useRef} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {
   DEFAULT_PROJECT_DETAIL_COPY,
   type ProjectItem,
@@ -13,6 +13,11 @@ interface ProjectModalProps {
 
 export function ProjectModal({project, onClose}: ProjectModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [project?.id]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -97,6 +102,17 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
 
           <h3 id="dlg-title">{project.title}</h3>
           <p>{project.desc}</p>
+
+          {project.image && !imageFailed && (
+            <div className="modal-cover">
+              <img
+                src={project.image}
+                alt={project.imageAlt ?? project.title}
+                referrerPolicy="no-referrer"
+                onError={() => setImageFailed(true)}
+              />
+            </div>
+          )}
 
           {detailSections.map((section) => (
             <div key={section.heading}>
