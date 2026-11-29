@@ -7,6 +7,7 @@ import {Footer} from './components/Footer';
 import {Header} from './components/Header';
 import {Hero} from './components/Hero';
 import {IntroCurtain} from './components/IntroCurtain';
+import {MatchaViewportCorners} from './components/MatchaOrnaments';
 import {ProjectExplorer} from './components/ProjectExplorer';
 import {ProjectModal} from './components/ProjectModal';
 import {SkillsSection} from './components/SkillsSection';
@@ -92,6 +93,7 @@ export default function App() {
     <>
       <IntroCurtain skip={skipIntro} />
       <CursorSpotlight />
+      <MatchaViewportCorners />
 
       <Header
         theme={theme}

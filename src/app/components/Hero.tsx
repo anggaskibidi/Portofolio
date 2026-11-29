@@ -1,6 +1,7 @@
 import {useState, type CSSProperties} from 'react';
 import {PROFILE} from '../data/profile';
 import {triggerButtonRipple} from '../utils/ripple';
+import {MatchaBranchSvg, MatchaSwirlCrestSvg} from './MatchaOrnaments';
 
 const AMBIENT_DOTS = [
   {left: '6%', bottom: '12%', delay: '0s'},
@@ -30,6 +31,13 @@ export function Hero() {
             }
           />
         ))}
+      </div>
+
+      <div className="matcha-corner matcha-corner-hero-bl" aria-hidden="true">
+        <MatchaSwirlCrestSvg />
+      </div>
+      <div className="matcha-corner matcha-corner-hero-br" aria-hidden="true">
+        <MatchaBranchSvg />
       </div>
 
       <div id="hero">

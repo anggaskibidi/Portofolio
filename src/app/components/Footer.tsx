@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {PROFILE} from '../data/profile';
+import {MatchaTwinLeafIcon} from './MatchaOrnaments';
 
 export function Footer() {
   const [rotation, setRotation] = useState(0);
@@ -24,11 +25,11 @@ export function Footer() {
         <button
           type="button"
           id="leaf"
-          aria-label="Putar daun kecil"
+          aria-label="Putar daun matcha"
           onClick={() => setRotation((prev) => prev + 360)}
           style={{transform: `rotate(${rotation}deg)`}}
         >
-          🌿
+          <MatchaTwinLeafIcon />
         </button>
       </div>
     </footer>

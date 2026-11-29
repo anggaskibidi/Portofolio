@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {PROFILE} from '../data/profile';
 import {triggerButtonRipple} from '../utils/ripple';
+import {MatchaBranchSvg} from './MatchaOrnaments';
 
 function normalizeExternalUrl(rawUrl: string): string {
   const trimmed = rawUrl.trim();
@@ -59,6 +60,9 @@ export function ContactSection() {
   return (
     <section className="wrap" id="contact">
       <div className="box rv">
+        <div className="matcha-contact-corner" aria-hidden="true">
+          <MatchaBranchSvg />
+        </div>
         <h2>{PROFILE.contactHeading}</h2>
         <p>{PROFILE.contactSubtitle}</p>
         <div className="cta" style={{justifyContent: 'center'}}>

@@ -106,7 +106,13 @@ main {
 }
 
 section.wrap {
+  position: relative;
   padding: 72px 20px;
+}
+
+section.wrap > *:not(.dots):not(.matcha-corner) {
+  position: relative;
+  z-index: 1;
 }
 
 #home {
@@ -504,6 +510,13 @@ section h2 {
   animation-delay: var(--d);
 }
 
+.dots i:nth-child(even) {
+  width: 10px;
+  height: 10px;
+  border-radius: 0 75% 0 75%;
+  background: var(--primary);
+}
+
 /* Explorer & Project Grid */
 .tools {
   display: flex;
@@ -824,7 +837,7 @@ section h2 {
   overflow: hidden;
 }
 
-#contact .box > * {
+#contact .box > *:not(.matcha-contact-corner) {
   position: relative;
   z-index: 1;
 }
@@ -913,12 +926,129 @@ section h2 {
 #leaf {
   background: none;
   border: 0;
-  font-size: 1.3rem;
+  color: var(--primary);
+  display: inline-grid;
+  place-items: center;
   cursor: pointer;
   transition: transform 0.6s;
   animation: sway 4s ease-in-out infinite;
   min-width: 40px;
   min-height: 40px;
+}
+
+/* Matcha Corner Printilan */
+.matcha-viewport-corners {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.matcha-edge {
+  position: absolute;
+  color: var(--primary);
+  opacity: 0.24;
+  animation: matchaFloat 8s ease-in-out infinite;
+}
+
+.matcha-edge svg,
+.matcha-corner svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.matcha-edge-tl {
+  top: 72px;
+  left: -12px;
+  width: 128px;
+  height: 128px;
+}
+
+.matcha-edge-tr {
+  top: 96px;
+  right: 12px;
+  width: 92px;
+  height: 92px;
+  opacity: 0.2;
+  animation-delay: -1.8s;
+}
+
+.matcha-edge-bl {
+  bottom: 22px;
+  left: 14px;
+  width: 96px;
+  height: 96px;
+  opacity: 0.2;
+  animation-delay: -3.5s;
+}
+
+@media (max-width: 1280px) {
+  .matcha-viewport-corners {
+    display: none;
+  }
+}
+
+.matcha-corner {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  color: var(--primary);
+  opacity: 0.28;
+  animation: matchaFloat 7.5s ease-in-out infinite;
+}
+
+.matcha-corner-tr {
+  top: 26px;
+  right: 14px;
+  width: 112px;
+  height: 112px;
+}
+
+.matcha-corner-hero-bl {
+  left: 8px;
+  bottom: 12px;
+  width: 82px;
+  height: 82px;
+  opacity: 0.22;
+}
+
+.matcha-corner-hero-br {
+  right: 8px;
+  bottom: 4px;
+  width: 118px;
+  height: 118px;
+  opacity: 0.24;
+  animation-delay: -2.8s;
+}
+
+.matcha-corner-hero-br svg {
+  transform: rotate(180deg);
+}
+
+.matcha-contact-corner {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  width: 92px;
+  height: 92px;
+  color: var(--on);
+  opacity: 0.24;
+  pointer-events: none;
+  transform: scaleX(-1);
+  z-index: 0;
+}
+
+.matcha-contact-corner svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+:root[data-theme="dark"] .matcha-corner,
+:root[data-theme="dark"] .matcha-edge {
+  opacity: 0.26;
 }
 
 /* Back-to-top & Spotlight */
@@ -1193,6 +1323,34 @@ dialog.project-dialog p {
   dialog.project-dialog .cta {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .matcha-corner-tr {
+    top: 18px;
+    right: 6px;
+    width: 76px;
+    height: 76px;
+    opacity: 0.22;
+  }
+
+  .matcha-corner-hero-bl {
+    display: none;
+  }
+
+  .matcha-corner-hero-br {
+    right: 2px;
+    bottom: 0;
+    width: 78px;
+    height: 78px;
+    opacity: 0.2;
+  }
+
+  .matcha-contact-corner {
+    width: 68px;
+    height: 68px;
+    right: 6px;
+    top: 6px;
+    opacity: 0.2;
   }
 }
 

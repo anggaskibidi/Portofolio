@@ -1,9 +1,13 @@
 import type {CSSProperties} from 'react';
 import {PROFILE, TIMELINE} from '../data/profile';
+import {MatchaChasenSvg} from './MatchaOrnaments';
 
 export function AboutSection() {
   return (
     <section className="wrap" id="about">
+      <div className="matcha-corner matcha-corner-tr" aria-hidden="true">
+        <MatchaChasenSvg />
+      </div>
       <div className="cols">
         <div className="rv">
           <div className="eyebrow">About</div>

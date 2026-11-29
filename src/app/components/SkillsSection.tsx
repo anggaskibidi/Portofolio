@@ -1,5 +1,6 @@
 import {useState, type CSSProperties} from 'react';
 import {SKILL_GROUPS, type SkillItem, getSkillLevel} from '../data/skills';
+import {IcedMatchaSvg} from './MatchaOrnaments';
 
 function SkillIcon({skill}: {skill: SkillItem}) {
   const [iconFailed, setIconFailed] = useState(false);
@@ -29,6 +30,9 @@ function SkillIcon({skill}: {skill: SkillItem}) {
 export function SkillsSection() {
   return (
     <section className="wrap" id="skills">
+      <div className="matcha-corner matcha-corner-tr" aria-hidden="true">
+        <IcedMatchaSvg />
+      </div>
       <div className="eyebrow rv">Skills &amp; Tools</div>
       <h2 className="rv">Yang sedang saya pelajari</h2>
 

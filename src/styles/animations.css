@@ -202,3 +202,46 @@ html.theme-instant-vars .btn {
   place-items: center;
   animation: themeIconPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Matcha Corner Printilan Motion */
+@keyframes matchaFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(2deg);
+  }
+}
+
+@keyframes matchaSteam {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-4px);
+  }
+}
+
+.matcha-steam {
+  animation: matchaSteam 3.6s ease-in-out infinite;
+}
+
+.matcha-steam.s2 {
+  animation-delay: -1.2s;
+}
+
+.matcha-steam.s3 {
+  animation-delay: -2.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matcha-steam,
+  .matcha-corner,
+  .matcha-edge {
+    animation: none !important;
+  }
+}

@@ -1,5 +1,6 @@
 import {CATEGORIES, type ProjectItem} from '../data/projects';
 import type {CategoryFilter, SortOption} from '../utils/projectFilters';
+import {MatchaSwirlCrestSvg} from './MatchaOrnaments';
 import {ProjectCard} from './ProjectCard';
 
 interface ProjectExplorerProps {
@@ -29,6 +30,9 @@ export function ProjectExplorer({
 }: ProjectExplorerProps) {
   return (
     <section className="wrap" id="explorer">
+      <div className="matcha-corner matcha-corner-tr" aria-hidden="true">
+        <MatchaSwirlCrestSvg />
+      </div>
       <div className="eyebrow rv">Explorer</div>
       <h2 className="rv">Semua karya &amp; eksperimen</h2>
 
