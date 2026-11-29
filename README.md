@@ -1,19 +1,21 @@
 # Angga — Personal Portfolio
 
-A personal portfolio built to bring together my work, experiments, and learning progress in one place.
+A personal portfolio for collecting my projects, experiments, and learning progress across software development and creative work.
 
-The site covers web development, UI/UX, graphic design, video editing, and cybersecurity experiments. It is designed as an evolving space: projects and skills can be updated as I learn and build new things.
+The site brings together coding projects, UI/UX, graphic design, video editing, and cybersecurity interests in one place. It is still a work in progress, so the content and features may change over time.
 
-## Overview
+## Features
 
 - Personal introduction and learning timeline
-- Featured projects and a searchable project explorer
-- Category filters and sorting
-- Project detail modal for additional context
-- Skills and tools grouped by area
-- Contact section with email-copy interaction
+- Featured projects and a project explorer
+- Search, category filters, and sorting
+- Project detail dialog with technology and project information
+- Skills and tools grouped by category
 - Light and dark themes
-- Responsive layout with motion effects and reduced-motion support
+- Responsive layout with scroll-based reveal effects
+- Matcha-inspired decorative elements and corner mascot
+- Subtle interface sounds generated with the Web Audio API
+- Reduced-motion support
 
 ## Tech Stack
 
@@ -24,13 +26,13 @@ The site covers web development, UI/UX, graphic design, video editing, and cyber
 | Styling | Tailwind CSS 4, custom CSS |
 | Animation | Motion |
 | Icons | Lucide React |
-| AI integration | Google GenAI SDK |
+| Testing | Node.js test runner, tsx |
 
 ## Getting Started
 
 ### Requirements
 
-- Node.js (compatible with the installed Vite version)
+- Node.js 22 or later
 - npm
 
 ### Installation
@@ -47,7 +49,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The development server is configured to use port `3000`.
+Open the local URL shown in the terminal. The development server uses port `3000` by default.
 
 ### Production Build
 
@@ -61,7 +63,7 @@ npm run preview
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the development server |
-| `npm run build` | Type-check and build for production |
+| `npm run build` | Run TypeScript checks and build the app |
 | `npm run preview` | Preview the production build |
 | `npm run lint` | Run TypeScript checks |
 | `npm test` | Run utility tests |
@@ -69,75 +71,75 @@ npm run preview
 
 ## Updating Portfolio Content
 
-Most portfolio content is kept in the data files, so basic updates do not require editing the page components.
+Most of the portfolio content is separated from the UI components.
 
 | File | Purpose |
 | --- | --- |
-| `src/app/data/profile.ts` | Name, introduction, about section, contact details, and timeline |
-| `src/app/data/projects.ts` | Project entries, categories, dates, technologies, and detail copy |
+| `src/app/data/profile.ts` | Profile, introduction, contact details, and timeline |
+| `src/app/data/projects.ts` | Project entries, categories, dates, technologies, and links |
 | `src/app/data/skills.ts` | Skill groups and skill-level labels |
 
 ### Adding a project
 
-Add an entry to the `PROJECTS` array in `src/app/data/projects.ts`.
+Add a new object to the `PROJECTS` array in `src/app/data/projects.ts`.
 
-Each project supports:
+A project can include:
 
 - `id`: unique numeric identifier
 - `title`: project name
-- `cat`: one of the available categories
-- `date`: project date in `YYYY-MM` format
-- `status`: current project status
+- `cat`: project category
+- `date`: project date
+- `status`: current development status
 - `desc`: short description
 - `stack`: technologies or tools used
-- `feat`: whether the project appears in the featured section
-- `image`, `repoUrl`, `demoUrl`: optional project media and links
-- `details`: optional extended project information
+- `feat`: whether it appears in the featured section
+- `image` and `imageAlt`: optional project image and alternative text
+- `repoUrl` and `demoUrl`: optional repository and live demo links
+- `details`: optional extended project information for the detail dialog
 
-Available categories are `Coding`, `UI/UX`, `Graphic`, `Video`, `Experiment`, and `Other`.
+Available categories: `Coding`, `UI/UX`, `Graphic`, `Video`, `Cyber`, `Experiment`, and `Other`.
 
-The current project entries are starter placeholders. Replace them with real work before presenting the portfolio publicly.
-
-## Environment Variables
-
-The repository includes an `.env.example` file for environment-specific configuration.
-
-If you use the Google GenAI integration, create a local `.env` file and provide your own `GEMINI_API_KEY`. Keep API keys private and never commit them to the repository.
-
-```env
-GEMINI_API_KEY=your_api_key
-```
-
-`APP_URL` is used by hosted environments that provide a public application URL. Configure it only when your deployment setup requires it.
+Keep project information up to date. Work in progress can be labelled clearly in its status.
 
 ## Project Structure
 
 ```text
 Portofolio/
-├── public/                 # Public static files
+├── public/
+│   ├── assets/              # Static assets
+│   ├── images/              # Profile and other images
+│   └── favicon.svg
 ├── src/
 │   ├── app/
-│   │   ├── components/     # Portfolio sections and UI components
-│   │   ├── data/           # Profile, project, and skill content
-│   │   ├── hooks/          # Reusable React hooks
-│   │   └── utils/          # Filtering and UI utilities
-│   ├── assets/             # Project assets
-│   ├── styles/             # Design tokens, layout, and animations
-│   ├── App.tsx             # Application entry component
-│   ├── index.css           # Global stylesheet entry
-│   └── main.tsx            # React application bootstrap
+│   │   ├── components/      # Page sections and interface components
+│   │   ├── data/            # Profile, project, and skill content
+│   │   ├── hooks/           # Reusable React hooks
+│   │   └── utils/           # Filtering, sound, theme, and UI utilities
+│   ├── assets/              # Source assets and brand elements
+│   ├── styles/              # Design tokens, layout, and animations
+│   ├── main.tsx             # React application entry point
+│   └── index.css            # Global stylesheet entry
 ├── .env.example
 ├── index.html
+├── netlify.toml
 ├── package.json
 ├── tsconfig.json
+├── vercel.json
 └── vite.config.ts
 ```
 
+## Deployment
+
+The repository includes configuration for both Netlify and Vercel.
+
+- Build command: `npm run build`
+- Output directory: `dist`
+
 ## Notes
 
-- Do not commit `.env` files or private API keys.
-- Keep project descriptions and links accurate; unfinished work should be labelled accordingly.
-- The portfolio is a work in progress and will change as new projects are added.
+- Do not commit private keys or local `.env` files.
+- Keep project descriptions, statuses, and links accurate.
+- The portfolio is an ongoing personal project; not every listed project is finished or publicly available yet.
 
 ---
 
