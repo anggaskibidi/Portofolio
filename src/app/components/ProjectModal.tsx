@@ -11,13 +11,23 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
+const MODAL_EXIT_DURATION_MS = 230;
+
 export function ProjectModal({project, onClose}: ProjectModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [imageFailed, setImageFailed] = useState(false);
+  const closeTimerRef = useRef<number | null>(null);
+  const [renderedProject, setRenderedProject] = useState<ProjectItem | null>(
+    project,
+  );
+  const [isClosing, setIsClosing] = useState(false);
 
   useEffect(() => {
-    setImageFailed(false);
-  }, [project?.id]);
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -25,29 +35,65 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
       return;
     }
 
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+
     if (project) {
+      setIsClosing(false);
+      setRenderedProject(project);
       if (!dialog.open) {
         dialog.showModal();
       }
-    } else if (dialog.open) {
-      dialog.close();
+      return;
+    }
+
+    if (dialog.open) {
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+
+      if (reducedMotion) {
+        dialog.close();
+        setIsClosing(false);
+        setRenderedProject(null);
+        return;
+      }
+
+      setIsClosing(true);
+      closeTimerRef.current = window.setTimeout(() => {
+        if (dialog.open) {
+          dialog.close();
+        }
+        setIsClosing(false);
+        setRenderedProject(null);
+        closeTimerRef.current = null;
+      }, MODAL_EXIT_DURATION_MS);
+    } else {
+      setIsClosing(false);
+      setRenderedProject(null);
     }
   }, [project]);
+
+  const activeProject = project ?? renderedProject;
 
   const detailSections = [
     {
       heading: 'Overview',
-      body: project?.details?.overview ?? DEFAULT_PROJECT_DETAIL_COPY,
+      body: activeProject?.details?.overview ?? DEFAULT_PROJECT_DETAIL_COPY,
     },
     {
       heading: 'Problem & Objectives',
       body:
-        project?.details?.problemAndObjectives ?? DEFAULT_PROJECT_DETAIL_COPY,
+        activeProject?.details?.problemAndObjectives ??
+        DEFAULT_PROJECT_DETAIL_COPY,
     },
     {
       heading: 'Development Process',
       body:
-        project?.details?.developmentProcess ?? DEFAULT_PROJECT_DETAIL_COPY,
+        activeProject?.details?.developmentProcess ??
+        DEFAULT_PROJECT_DETAIL_COPY,
     },
   ];
 
@@ -55,12 +101,12 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
     {
       heading: 'Challenges & Solutions',
       body:
-        project?.details?.challengesAndSolutions ??
+        activeProject?.details?.challengesAndSolutions ??
         DEFAULT_PROJECT_DETAIL_COPY,
     },
     {
       heading: 'Final Results',
-      body: project?.details?.finalResults ?? DEFAULT_PROJECT_DETAIL_COPY,
+      body: activeProject?.details?.finalResults ?? DEFAULT_PROJECT_DETAIL_COPY,
     },
   ];
 
@@ -68,7 +114,8 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
     <dialog
       ref={dialogRef}
       id="dlg"
-      className="project-dialog"
+      className={`project-dialog${isClosing ? ' is-closing' : ''}`}
+      data-closing={isClosing ? 'true' : 'false'}
       aria-labelledby="dlg-title"
       onCancel={(event) => {
         event.preventDefault();
@@ -80,14 +127,14 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
         }
       }}
     >
-      {project && (
-        <div id="dc">
+      {activeProject && (
+        <div id="dc" className="dialog-content-flow">
           <div className="dialog-head">
             <div className="meta" style={{flex: 1}}>
               <span>
-                {project.cat} · {project.date}
+                {activeProject.cat} · {activeProject.date}
               </span>
-              <span className="st">{project.status}</span>
+              <span className="st">{activeProject.status}</span>
             </div>
             <button
               type="button"
@@ -100,46 +147,37 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
             </button>
           </div>
 
-          <h3 id="dlg-title">{project.title}</h3>
-          <p>{project.desc}</p>
-
-          {project.image && !imageFailed && (
-            <div className="modal-cover">
-              <img
-                src={project.image}
-                alt={project.imageAlt ?? project.title}
-                referrerPolicy="no-referrer"
-                onError={() => setImageFailed(true)}
-              />
-            </div>
-          )}
+          <h3 id="dlg-title">{activeProject.title}</h3>
+          <p>{activeProject.desc}</p>
 
           {detailSections.map((section) => (
-            <div key={section.heading}>
+            <div key={section.heading} className="dialog-section">
               <h4>{section.heading}</h4>
               <p>{section.body}</p>
             </div>
           ))}
 
-          <h4>Tools &amp; Technologies</h4>
-          <div className="tags" style={{marginTop: '8px'}}>
-            {project.stack.map((tech) => (
-              <code key={tech}>{tech}</code>
-            ))}
+          <div className="dialog-section">
+            <h4>Tools &amp; Technologies</h4>
+            <div className="tags" style={{marginTop: '8px'}}>
+              {activeProject.stack.map((tech) => (
+                <code key={tech}>{tech}</code>
+              ))}
+            </div>
           </div>
 
           {closingSections.map((section) => (
-            <div key={section.heading}>
+            <div key={section.heading} className="dialog-section">
               <h4>{section.heading}</h4>
               <p>{section.body}</p>
             </div>
           ))}
 
           <div className="cta" style={{marginTop: '20px'}}>
-            {project.repoUrl ? (
+            {activeProject.repoUrl ? (
               <a
                 className="btn o"
-                href={project.repoUrl}
+                href={activeProject.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={triggerButtonRipple}
@@ -157,10 +195,10 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
               </button>
             )}
 
-            {project.demoUrl ? (
+            {activeProject.demoUrl ? (
               <a
                 className="btn o"
-                href={project.demoUrl}
+                href={activeProject.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={triggerButtonRipple}

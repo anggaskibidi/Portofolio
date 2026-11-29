@@ -73,7 +73,7 @@ export const PROJECTS: ProjectItem[] = [
     cat: 'Video',
     date: '2026-10',
     status: 'Berkembang',
-    desc: 'Ganti dengan proyek video editing.',
+    desc: 'Otw',
     stack: ['Premiere Pro','After Effect','Davinci Resolve'],
   },
   {

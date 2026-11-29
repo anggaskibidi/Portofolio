@@ -143,8 +143,12 @@ section h2 {
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
-  transition: background 0.4s;
+  transition: background 0.4s, box-shadow 0.35s ease;
   animation: drop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.5s both;
+}
+
+html[data-scrolled="true"] .site-header {
+  box-shadow: 0 10px 26px -20px rgba(40, 49, 40, 0.35);
 }
 
 .site-header.instant {
@@ -575,11 +579,19 @@ section h2 {
   border: 1px solid var(--line);
   border-radius: var(--r);
   overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s, opacity 0.7s, background 0.4s;
+  display: flex;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s,
+    border-color 0.25s,
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.4s;
 }
 
 .card-trigger {
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   padding: 0;
   margin: 0;
@@ -594,61 +606,48 @@ section h2 {
 .card:hover,
 .card:focus-within {
   transform: translateY(-6px);
-  box-shadow: 0 18px 30px -20px rgba(0, 0, 0, 0.55);
-}
-
-.thumb {
-  height: 150px;
-  background: linear-gradient(135deg, var(--pale), var(--surface));
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-
-.thumb b {
-  font: 800 4rem var(--font-display);
-  color: var(--primary);
-  opacity: 0.55;
-  transition: transform 0.5s;
-  animation: bob 6s ease-in-out infinite;
-}
-
-.card:nth-child(2n) .thumb b {
-  animation-delay: -2s;
-}
-
-.card:nth-child(3n) .thumb b {
-  animation-delay: -4s;
-}
-
-.card:hover .thumb b {
-  transform: scale(1.15);
-}
-
-.thumb-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s;
-}
-
-.card:hover .thumb-img {
-  transform: scale(1.06);
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--line));
+  box-shadow: 0 18px 30px -20px rgba(0, 0, 0, 0.45);
 }
 
 .cb {
-  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0 8px;
 }
 
 .cb h3 {
-  font-size: 1.15rem;
+  font-size: 1.16rem;
   font-weight: 800;
-  margin: 8px 0 6px;
+  margin: 0;
+}
+
+.card-arrow {
+  flex: none;
+  margin-top: 3px;
+  color: var(--muted);
+  opacity: 0.72;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s, opacity 0.25s;
+}
+
+.card:hover .card-arrow,
+.card:focus-within .card-arrow {
+  transform: translate3d(3px, -3px, 0);
+  color: var(--primary);
+  opacity: 1;
 }
 
 .cb p {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   color: var(--muted);
   font-size: 0.93rem;
 }
@@ -672,6 +671,7 @@ section h2 {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
+  margin-top: auto;
 }
 
 .tags code {
@@ -976,11 +976,11 @@ section h2 {
 }
 
 .matcha-edge-bl {
-  bottom: 22px;
-  left: 14px;
-  width: 96px;
-  height: 96px;
-  opacity: 0.2;
+  top: 52%;
+  left: 10px;
+  width: 92px;
+  height: 92px;
+  opacity: 0.18;
   animation-delay: -3.5s;
 }
 
@@ -1051,19 +1051,114 @@ section h2 {
   opacity: 0.26;
 }
 
+/* Corner Mascot & Chat Bubble */
+.corner-mascot {
+  position: fixed;
+  left: 18px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.corner-mascot > * {
+  pointer-events: auto;
+}
+
+.mascot-bubble {
+  position: relative;
+  max-width: 228px;
+  padding: 10px 30px 10px 14px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.35);
+  animation: mascotPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mascot-bubble::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  background: var(--card);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+
+.mascot-text {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.mascot-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mascot-close:hover {
+  background: var(--pale);
+  color: var(--text);
+}
+
+.mascot-avatar-btn {
+  width: 74px;
+  height: 74px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 16px rgba(40, 49, 40, 0.22));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: matchaFloat 6.5s ease-in-out infinite;
+}
+
+.mascot-avatar-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.mascot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 /* Back-to-top & Spotlight */
 #top {
   position: fixed;
   right: 16px;
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.88);
   pointer-events: none;
-  transition: opacity 0.3s;
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
   z-index: 20;
 }
 
 #top.show {
   opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
   pointer-events: auto;
 }
 
@@ -1098,9 +1193,36 @@ dialog.project-dialog {
   margin: auto;
 }
 
-dialog.project-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.55);
+dialog.project-dialog[open] {
+  animation: modalEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+dialog.project-dialog[open]::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  animation: backdropIn 0.28s ease-out both;
+}
+
+dialog.project-dialog.is-closing {
+  animation: modalExit 0.23s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+dialog.project-dialog.is-closing::backdrop {
+  animation: backdropOut 0.22s ease-in forwards;
+}
+
+.dialog-content-flow > * {
+  animation: modalChildIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.dialog-content-flow > *:nth-child(1) { animation-delay: 0.03s; }
+.dialog-content-flow > *:nth-child(2) { animation-delay: 0.06s; }
+.dialog-content-flow > *:nth-child(3) { animation-delay: 0.09s; }
+.dialog-content-flow > *:nth-child(4) { animation-delay: 0.12s; }
+.dialog-content-flow > *:nth-child(5) { animation-delay: 0.15s; }
+.dialog-content-flow > *:nth-child(6) { animation-delay: 0.18s; }
+.dialog-content-flow > *:nth-child(7) { animation-delay: 0.21s; }
+.dialog-content-flow > *:nth-child(8) { animation-delay: 0.24s; }
+.dialog-content-flow > *:nth-child(9) { animation-delay: 0.27s; }
 
 .dialog-head {
   display: flex;
@@ -1125,22 +1247,6 @@ dialog.project-dialog h4 {
 dialog.project-dialog p {
   margin: 0;
   color: var(--muted);
-}
-
-.modal-cover {
-  margin-top: 16px;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  aspect-ratio: 16 / 9;
-  background: var(--surface);
-}
-
-.modal-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
 :focus-visible {
@@ -1277,12 +1383,8 @@ dialog.project-dialog p {
     border-radius: 22px;
   }
 
-  .thumb {
-    height: 140px;
-  }
-
   .cb {
-    padding: 16px 16px 18px;
+    padding: 18px 18px 20px;
   }
 
   .sc {
@@ -1301,7 +1403,7 @@ dialog.project-dialog p {
   }
 
   .site-footer {
-    padding: 28px 0 84px;
+    padding: 28px 0 110px;
   }
 
   .site-footer .wrap {
@@ -1323,6 +1425,29 @@ dialog.project-dialog p {
   dialog.project-dialog .cta {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .corner-mascot {
+    left: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    gap: 6px;
+    max-width: calc(100vw - 74px);
+  }
+
+  .mascot-avatar-btn {
+    width: 54px;
+    height: 54px;
+  }
+
+  .mascot-bubble {
+    max-width: 196px;
+    padding: 8px 26px 8px 11px;
+    border-radius: 14px 14px 14px 4px;
+  }
+
+  .mascot-text {
+    font-size: 0.74rem;
+    line-height: 1.35;
   }
 
   .matcha-corner-tr {

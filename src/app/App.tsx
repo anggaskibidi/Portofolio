@@ -2,6 +2,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {AboutSection} from './components/AboutSection';
 import {BackToTop, CursorSpotlight} from './components/BackToTop';
 import {ContactSection} from './components/ContactSection';
+import {CornerMascot} from './components/CornerMascot';
 import {FeaturedProjects} from './components/FeaturedProjects';
 import {Footer} from './components/Footer';
 import {Header} from './components/Header';
@@ -124,6 +125,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <CornerMascot />
       <BackToTop visible={showBackToTop} onClick={scrollToTop} />
       <ProjectModal
         project={selectedProject}

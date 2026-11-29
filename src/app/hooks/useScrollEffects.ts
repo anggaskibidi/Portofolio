@@ -6,15 +6,22 @@ export function useScrollEffects() {
   useEffect(() => {
     let rafId = 0;
     let idleTimer = 0;
+    let lastScrollY = window.scrollY;
 
     const updateScrollVars = () => {
       const root = document.documentElement;
       const scrollY = window.scrollY;
       const maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
 
+      if (Math.abs(scrollY - lastScrollY) > 1) {
+        root.dataset.scrollDir = scrollY >= lastScrollY ? 'down' : 'up';
+        lastScrollY = scrollY;
+      }
+
+      root.dataset.scrolled = scrollY > 24 ? 'true' : 'false';
       root.style.setProperty('--py', String(scrollY));
       root.style.setProperty('--prog', String(scrollY / maxScroll));
-      setShowBackToTop(scrollY > 600);
+      setShowBackToTop(scrollY > 520);
       rafId = 0;
     };
 

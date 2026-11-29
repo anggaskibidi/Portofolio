@@ -26,15 +26,24 @@ export function useReveal(live: boolean, dependencyKey?: unknown) {
           if (entry.isIntersecting) {
             target.classList.add('in');
           } else {
+            const isAboveViewport = entry.boundingClientRect.top < 0;
+            target.classList.toggle('up', isAboveViewport);
             target.classList.remove('in');
-            target.classList.toggle('up', entry.boundingClientRect.top < 0);
           }
         });
       },
-      {threshold: 0.1, rootMargin: '0px 0px -6% 0px'},
+      {threshold: 0.08, rootMargin: '6% 0px -6% 0px'},
     );
 
-    elements.forEach((el) => observer.observe(el));
+    elements.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+        el.classList.add('in');
+      } else {
+        el.classList.toggle('up', rect.top < 0);
+      }
+      observer.observe(el);
+    });
 
     return () => {
       observer.disconnect();

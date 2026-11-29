@@ -108,27 +108,29 @@
 }
 
 .rv {
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
 .rv:not(.in) {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translate3d(0, 28px, 0) scale(0.975);
+  filter: blur(3px);
 }
 
 .rv.up:not(.in) {
-  transform: translateY(-22px);
+  transform: translate3d(0, -24px, 0) scale(0.975);
+  filter: blur(3px);
 }
 
 .rv.in {
   opacity: 1;
-  transform: none;
-  animation: rvin 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  animation-delay: calc(var(--i, 0) * 80ms);
-}
-
-.rv.up.in {
-  animation-name: rvup;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  transition-delay: calc(var(--i, 0) * 55ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -147,6 +149,7 @@
   .rv.up:not(.in) {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 
   #intro,
@@ -241,7 +244,75 @@ html.theme-instant-vars .btn {
 @media (prefers-reduced-motion: reduce) {
   .matcha-steam,
   .matcha-corner,
-  .matcha-edge {
+  .matcha-edge,
+  .mascot-avatar-btn {
     animation: none !important;
+  }
+}
+
+/* Project Modal Open / Close Motion */
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.93);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes modalExit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+    filter: blur(4px);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    background: rgba(0, 0, 0, 0);
+  }
+  to {
+    background: rgba(0, 0, 0, 0.55);
+  }
+}
+
+@keyframes backdropOut {
+  from {
+    background: rgba(0, 0, 0, 0.55);
+  }
+  to {
+    background: rgba(0, 0, 0, 0);
+  }
+}
+
+@keyframes modalChildIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mascotPop {
+  from {
+    opacity: 0;
+    transform: translate3d(-6px, 8px, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
