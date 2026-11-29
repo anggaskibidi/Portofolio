@@ -1,0 +1,47 @@
+:root {
+  --bg: #F3F1E8;
+  --surface: #E4E5D9;
+  --card: #FAF9F3;
+  --primary: #647A63;
+  --soft: #899B80;
+  --pale: #BCC8AE;
+  --accent: #C58D70;
+  --text: #283128;
+  --muted: #6A7167;
+  --on: #FFFFFF;
+  --line: rgba(40, 49, 40, 0.13);
+  --r: 28px;
+  --font-display: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1A211B;
+    --surface: #252E26;
+    --card: #2C372D;
+    --primary: #A5BA9D;
+    --soft: #899B80;
+    --pale: #3F4E3E;
+    --accent: #DDA588;
+    --text: #ECE9DC;
+    --muted: #A5AD9F;
+    --on: #1A211B;
+    --line: rgba(236, 233, 220, 0.14);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #1A211B;
+  --surface: #252E26;
+  --card: #2C372D;
+  --primary: #A5BA9D;
+  --soft: #899B80;
+  --pale: #3F4E3E;
+  --accent: #DDA588;
+  --text: #ECE9DC;
+  --muted: #A5AD9F;
+  --on: #1A211B;
+  --line: rgba(236, 233, 220, 0.14);
+}

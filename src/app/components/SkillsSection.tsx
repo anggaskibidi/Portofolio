@@ -1,0 +1,37 @@
+import type {CSSProperties} from 'react';
+import {SKILL_GROUPS, getSkillLevel} from '../data/skills';
+
+export function SkillsSection() {
+  return (
+    <section className="wrap" id="skills">
+      <div className="eyebrow rv">Skills &amp; Tools</div>
+      <h2 className="rv">Yang sedang saya pelajari</h2>
+
+      <div id="sk">
+        {SKILL_GROUPS.map((group) => (
+          <div key={group.category} className="sg">
+            <h3 className="rv">{group.category}</h3>
+            <div className="skills-grid">
+              {group.items.map((skill, index) => (
+                <div
+                  key={skill.name}
+                  className="sc rv"
+                  style={{'--i': index} as CSSProperties}
+                >
+                  <div className="ic" aria-hidden="true">
+                    {skill.name.slice(0, 2)}
+                  </div>
+                  <div>
+                    <b>{skill.name}</b>
+                    <small>{skill.summary}</small>
+                  </div>
+                  <span className="lv">{getSkillLevel(skill.name)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
