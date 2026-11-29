@@ -2,5 +2,7 @@
   "name": "Angga — Personal Portfolio",
   "description": "Portfolio Angga: siswa RPL yang membangun hal-hal dengan kode, kreativitas, dan rasa ingin tahu.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
