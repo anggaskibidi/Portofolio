@@ -1,9 +1,7 @@
 import {X} from 'lucide-react';
 import {useEffect, useRef, useState} from 'react';
-import {
-  DEFAULT_PROJECT_DETAIL_COPY,
-  type ProjectItem,
-} from '../data/projects';
+import type {ProjectItem} from '../data/projects';
+import {buildProjectDetailSections} from '../utils/projectDetails';
 import {triggerButtonRipple} from '../utils/ripple';
 
 interface ProjectModalProps {
@@ -77,38 +75,15 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
   }, [project]);
 
   const activeProject = project ?? renderedProject;
-
-  const detailSections = [
-    {
-      heading: 'Overview',
-      body: activeProject?.details?.overview ?? DEFAULT_PROJECT_DETAIL_COPY,
-    },
-    {
-      heading: 'Problem & Objectives',
-      body:
-        activeProject?.details?.problemAndObjectives ??
-        DEFAULT_PROJECT_DETAIL_COPY,
-    },
-    {
-      heading: 'Development Process',
-      body:
-        activeProject?.details?.developmentProcess ??
-        DEFAULT_PROJECT_DETAIL_COPY,
-    },
-  ];
-
-  const closingSections = [
-    {
-      heading: 'Challenges & Solutions',
-      body:
-        activeProject?.details?.challengesAndSolutions ??
-        DEFAULT_PROJECT_DETAIL_COPY,
-    },
-    {
-      heading: 'Final Results',
-      body: activeProject?.details?.finalResults ?? DEFAULT_PROJECT_DETAIL_COPY,
-    },
-  ];
+  const {beforeStack, afterStack} = buildProjectDetailSections(activeProject);
+  const highlights = activeProject?.details?.highlights ?? [];
+  const role = activeProject?.details?.role?.trim();
+  const aiNote = activeProject?.details?.aiNote?.trim();
+  const hasActions = Boolean(
+    activeProject?.repoUrl ||
+      activeProject?.demoUrl ||
+      activeProject?.repoPending,
+  );
 
   return (
     <dialog
@@ -148,74 +123,87 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
           </div>
 
           <h3 id="dlg-title">{activeProject.title}</h3>
-          <p>{activeProject.desc}</p>
+          {role && <p className="dialog-role">Peran: {role}</p>}
+          <p className="dialog-lead">{activeProject.desc}</p>
 
-          {detailSections.map((section) => (
-            <div key={section.heading} className="dialog-section">
+          {beforeStack.map((section) => (
+            <div key={section.key} className="dialog-section">
               <h4>{section.heading}</h4>
               <p>{section.body}</p>
             </div>
           ))}
 
-          <div className="dialog-section">
-            <h4>Tools &amp; Technologies</h4>
-            <div className="tags" style={{marginTop: '8px'}}>
-              {activeProject.stack.map((tech) => (
-                <code key={tech}>{tech}</code>
-              ))}
+          {highlights.length > 0 && (
+            <div className="dialog-section">
+              <h4>Poin &amp; Fitur Utama</h4>
+              <ul className="dialog-list">
+                {highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
-          </div>
+          )}
 
-          {closingSections.map((section) => (
-            <div key={section.heading} className="dialog-section">
+          {activeProject.stack.length > 0 && (
+            <div className="dialog-section">
+              <h4>Tools &amp; Technologies</h4>
+              <div className="tags" style={{marginTop: '8px'}}>
+                {activeProject.stack.map((tech) => (
+                  <code key={tech}>{tech}</code>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {afterStack.map((section) => (
+            <div key={section.key} className="dialog-section">
               <h4>{section.heading}</h4>
               <p>{section.body}</p>
             </div>
           ))}
 
-          <div className="cta" style={{marginTop: '20px'}}>
-            {activeProject.repoUrl ? (
-              <a
-                className="btn o"
-                href={activeProject.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={triggerButtonRipple}
-              >
-                Repository ↗
-              </a>
-            ) : (
-              <button
-                type="button"
-                className="btn o"
-                disabled
-                title="Repository belum ditautkan"
-              >
-                Repository
-              </button>
-            )}
+          {aiNote && (
+            <div className="dialog-note" role="note">
+              <p>{aiNote}</p>
+            </div>
+          )}
 
-            {activeProject.demoUrl ? (
-              <a
-                className="btn o"
-                href={activeProject.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={triggerButtonRipple}
-              >
-                Live demo ↗
-              </a>
-            ) : (
-              <button
-                type="button"
-                className="btn o"
-                disabled
-                title="Live demo belum tersedia"
-              >
-                Live demo
-              </button>
-            )}
-          </div>
+          {hasActions && (
+            <div className="cta" style={{marginTop: '20px'}}>
+              {activeProject.repoUrl ? (
+                <a
+                  className="btn o"
+                  href={activeProject.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={triggerButtonRipple}
+                >
+                  Repository ↗
+                </a>
+              ) : activeProject.repoPending ? (
+                <button
+                  type="button"
+                  className="btn o"
+                  disabled
+                  title="Repository akan segera dipublikasikan"
+                >
+                  Repository (Segera)
+                </button>
+              ) : null}
+
+              {activeProject.demoUrl && (
+                <a
+                  className="btn"
+                  href={activeProject.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={triggerButtonRipple}
+                >
+                  Live demo ↗
+                </a>
+              )}
+            </div>
+          )}
         </div>
       )}
     </dialog>

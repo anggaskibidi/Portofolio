@@ -9,6 +9,35 @@ export interface SoundNote {
   harmonicFreq?: number;
 }
 
+export function getWelcomeSoundNotes(): SoundNote[] {
+  return [
+    {
+      delay: 0.04,
+      duration: 0.14,
+      startFreq: 523.25, // C5
+      endFreq: 528,
+      gain: 0.055,
+      harmonicFreq: 1046.5,
+    },
+    {
+      delay: 0.14,
+      duration: 0.16,
+      startFreq: 659.25, // E5
+      endFreq: 664,
+      gain: 0.06,
+      harmonicFreq: 1318.5,
+    },
+    {
+      delay: 0.25,
+      duration: 0.28,
+      startFreq: 783.99, // G5
+      endFreq: 792,
+      gain: 0.068,
+      harmonicFreq: 1567.98,
+    },
+  ];
+}
+
 export function getClickSoundNotes(kind: ClickSoundKind): SoundNote[] {
   switch (kind) {
     case 'open':
@@ -132,10 +161,58 @@ function getAudioContext(): AudioContext | null {
   if (!sharedAudioCtx) {
     sharedAudioCtx = new AudioCtx();
   }
-  if (sharedAudioCtx.state === 'suspended') {
-    void sharedAudioCtx.resume();
-  }
   return sharedAudioCtx;
+}
+
+function playNotes(ctx: AudioContext, notes: SoundNote[]): void {
+  const now = ctx.currentTime;
+
+  notes.forEach((note) => {
+    const startTime = now + note.delay;
+    const stopTime = startTime + note.duration;
+
+    const osc = ctx.createOscillator();
+    const gainNode = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(note.startFreq, startTime);
+    osc.frequency.exponentialRampToValueAtTime(
+      Math.max(40, note.endFreq),
+      stopTime,
+    );
+
+    gainNode.gain.setValueAtTime(0.0001, startTime);
+    gainNode.gain.exponentialRampToValueAtTime(note.gain, startTime + 0.008);
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, stopTime);
+
+    osc.connect(gainNode);
+    gainNode.connect(ctx.destination);
+    osc.start(startTime);
+    osc.stop(stopTime + 0.015);
+
+    if (note.harmonicFreq) {
+      const harmOsc = ctx.createOscillator();
+      const harmGain = ctx.createGain();
+      harmOsc.type = 'triangle';
+      harmOsc.frequency.setValueAtTime(note.harmonicFreq, startTime);
+      harmOsc.frequency.exponentialRampToValueAtTime(
+        Math.max(80, note.harmonicFreq * 0.55),
+        stopTime,
+      );
+
+      harmGain.gain.setValueAtTime(0.0001, startTime);
+      harmGain.gain.exponentialRampToValueAtTime(
+        note.gain * 0.25,
+        startTime + 0.005,
+      );
+      harmGain.gain.exponentialRampToValueAtTime(0.0001, stopTime * 0.99);
+
+      harmOsc.connect(harmGain);
+      harmGain.connect(ctx.destination);
+      harmOsc.start(startTime);
+      harmOsc.stop(stopTime + 0.015);
+    }
+  });
 }
 
 export function playClickSound(kind: ClickSoundKind = 'tap'): void {
@@ -145,56 +222,40 @@ export function playClickSound(kind: ClickSoundKind = 'tap'): void {
       return;
     }
 
-    const now = ctx.currentTime;
-    const notes = getClickSoundNotes(kind);
+    if (ctx.state === 'suspended') {
+      void ctx.resume();
+    }
 
-    notes.forEach((note) => {
-      const startTime = now + note.delay;
-      const stopTime = startTime + note.duration;
-
-      const osc = ctx.createOscillator();
-      const gainNode = ctx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(note.startFreq, startTime);
-      osc.frequency.exponentialRampToValueAtTime(
-        Math.max(40, note.endFreq),
-        stopTime,
-      );
-
-      gainNode.gain.setValueAtTime(0.0001, startTime);
-      gainNode.gain.exponentialRampToValueAtTime(note.gain, startTime + 0.005);
-      gainNode.gain.exponentialRampToValueAtTime(0.0001, stopTime);
-
-      osc.connect(gainNode);
-      gainNode.connect(ctx.destination);
-      osc.start(startTime);
-      osc.stop(stopTime + 0.01);
-
-      if (note.harmonicFreq) {
-        const harmOsc = ctx.createOscillator();
-        const harmGain = ctx.createGain();
-        harmOsc.type = 'triangle';
-        harmOsc.frequency.setValueAtTime(note.harmonicFreq, startTime);
-        harmOsc.frequency.exponentialRampToValueAtTime(
-          Math.max(80, note.harmonicFreq * 0.55),
-          stopTime,
-        );
-
-        harmGain.gain.setValueAtTime(0.0001, startTime);
-        harmGain.gain.exponentialRampToValueAtTime(
-          note.gain * 0.28,
-          startTime + 0.003,
-        );
-        harmGain.gain.exponentialRampToValueAtTime(0.0001, stopTime * 0.99);
-
-        harmOsc.connect(harmGain);
-        harmGain.connect(ctx.destination);
-        harmOsc.start(startTime);
-        harmOsc.stop(stopTime + 0.01);
-      }
-    });
+    playNotes(ctx, getClickSoundNotes(kind));
   } catch {
     // Ignore audio errors on unsupported or restricted environments
+  }
+}
+
+export function playWelcomeSound(): Promise<boolean> {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) {
+      return Promise.resolve(false);
+    }
+
+    const notes = getWelcomeSoundNotes();
+    if (ctx.state === 'running') {
+      playNotes(ctx, notes);
+      return Promise.resolve(true);
+    }
+
+    return ctx
+      .resume()
+      .then(() => {
+        if (ctx.state === 'running') {
+          playNotes(ctx, notes);
+          return true;
+        }
+        return false;
+      })
+      .catch(() => false);
+  } catch {
+    return Promise.resolve(false);
   }
 }

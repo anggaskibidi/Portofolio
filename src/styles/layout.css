@@ -759,18 +759,18 @@ html[data-scrolled="true"] .site-header {
 
 .skills-grid {
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr));
 }
 
 .sc {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   align-items: center;
-  padding: 14px 16px;
+  padding: 12px 14px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 18px;
   transition: opacity 0.7s, transform 0.3s;
 }
 
@@ -778,15 +778,20 @@ html[data-scrolled="true"] .site-header {
   transform: translateY(-3px);
 }
 
+.sc > div:not(.ic) {
+  min-width: 0;
+  flex: 1;
+}
+
 .ic {
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   background: var(--surface);
   display: grid;
   place-items: center;
-  font: 500 0.85rem var(--font-mono);
+  font: 500 0.82rem var(--font-mono);
   color: var(--primary);
   transition: transform 0.5s;
   animation: bob 5s ease-in-out infinite;
@@ -801,25 +806,36 @@ html[data-scrolled="true"] .site-header {
 }
 
 .ic-img {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
   display: block;
 }
 
 .sc b {
   display: block;
-  line-height: 1.3;
+  font-size: 0.94rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sc small {
+  display: block;
   color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .lv {
   margin-left: auto;
-  font-size: 0.72rem;
-  padding: 3px 10px;
+  flex: none;
+  font-size: 0.7rem;
+  padding: 3px 9px;
   border-radius: 999px;
   background: var(--pale);
   color: var(--text);
@@ -1249,6 +1265,352 @@ dialog.project-dialog p {
   color: var(--muted);
 }
 
+.section-intro {
+  color: var(--muted);
+  max-width: 620px;
+  margin: -16px 0 28px;
+  font-size: 0.96rem;
+}
+
+.card-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tags code.tag-more {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.dialog-role {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent) !important;
+  margin-bottom: 10px !important;
+}
+
+.dialog-lead {
+  color: var(--text) !important;
+  margin-bottom: 4px !important;
+}
+
+.dialog-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  display: grid;
+  gap: 5px;
+}
+
+.dialog-list li {
+  font-size: 0.94rem;
+}
+
+.dialog-note {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.dialog-note p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* Experiences Grid & Compact Clickable Cards */
+.exp-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+}
+
+.exp-card .card-title-row {
+  margin: 10px 0 4px;
+}
+
+.exp-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--pale);
+  color: var(--primary);
+  font: 600 0.74rem var(--font-mono);
+}
+
+.exp-context {
+  margin: 0 0 8px !important;
+  font-family: var(--font-mono);
+  font-size: 0.76rem !important;
+  color: var(--accent) !important;
+}
+
+.exp-summary-compact {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 14px !important;
+}
+
+.exp-card-foot {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--primary);
+  opacity: 0.85;
+}
+
+/* Experience Modal (Unique 3D Unfold + 16:9 Photo Reveal) */
+dialog.experience-dialog[open] {
+  animation: expModalEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+dialog.experience-dialog.is-closing {
+  animation: expModalExit 0.26s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.exp-dialog-flow > * {
+  animation: modalChildIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.exp-dialog-flow > *:nth-child(1) { animation-delay: 0.02s; }
+.exp-dialog-flow > *:nth-child(2) { animation-delay: 0.08s; }
+.exp-dialog-flow > *:nth-child(3) { animation-delay: 0.14s; }
+.exp-dialog-flow > *:nth-child(4) { animation-delay: 0.18s; }
+.exp-dialog-flow > *:nth-child(5) { animation-delay: 0.22s; }
+.exp-dialog-flow > *:nth-child(6) { animation-delay: 0.26s; }
+
+.exp-media-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    135deg,
+    var(--surface) 0%,
+    color-mix(in srgb, var(--pale) 70%, var(--surface)) 100%
+  );
+  margin: 14px 0 16px;
+  animation: expPhotoUnfold 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+
+.exp-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.exp-media-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  gap: 8px;
+}
+
+.exp-media-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+}
+
+.exp-media-ratio {
+  font: 600 0.72rem var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.exp-media-placeholder p {
+  font-size: 0.85rem;
+  max-width: 340px;
+}
+
+.exp-media-caption {
+  margin: -8px 0 12px !important;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Certificates Showcase (3 Slots + Foil Sheen + Unique Transition) */
+.cert-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.cert-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  display: flex;
+}
+
+.cert-card:hover,
+.cert-card:focus-within {
+  transform: translateY(-6px) rotate(0.4deg);
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
+  box-shadow: 0 20px 34px -22px rgba(0, 0, 0, 0.45);
+}
+
+.cert-card.is-coming-soon .cert-frame {
+  border-bottom-style: dashed;
+}
+
+.cert-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.414 / 1;
+  overflow: hidden;
+  background: linear-gradient(
+    140deg,
+    var(--surface) 0%,
+    color-mix(in srgb, var(--pale) 65%, var(--card)) 100%
+  );
+  border-bottom: 1px solid var(--line);
+}
+
+.cert-foil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 45%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cert-card:hover .cert-foil {
+  transform: translateX(120%);
+}
+
+.cert-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--surface);
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cert-card:hover .cert-img {
+  transform: scale(1.03);
+}
+
+.cert-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  gap: 6px;
+}
+
+.cert-placeholder.is-modal {
+  gap: 10px;
+  padding: 24px;
+}
+
+.cert-seal {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cert-card:hover .cert-seal {
+  transform: rotate(-10deg) scale(1.08);
+}
+
+.cert-slot-tag {
+  font: 600 0.74rem var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.cert-placeholder small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.cert-issuer {
+  margin: 0 !important;
+  font-size: 0.88rem !important;
+  color: var(--muted);
+}
+
+.cert-card:hover .card-arrow,
+.cert-card:focus-within .card-arrow {
+  transform: translate3d(3px, -3px, 0);
+  color: var(--primary);
+  opacity: 1;
+}
+
+/* Certificate Modal (Horizontal Ribbon Unfold) */
+dialog.cert-dialog[open] {
+  animation: certModalEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+dialog.cert-dialog.is-closing {
+  animation: certModalExit 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.cert-modal-frame {
+  width: 100%;
+  aspect-ratio: 1.414 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    140deg,
+    var(--surface) 0%,
+    color-mix(in srgb, var(--pale) 65%, var(--card)) 100%
+  );
+  margin: 14px 0 16px;
+  animation: certFrameReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+
+.cert-modal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--surface);
+  display: block;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -1346,7 +1708,12 @@ dialog.project-dialog p {
   }
 
   section h2 {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+  }
+
+  .section-intro {
+    margin: -8px 0 20px;
+    font-size: 0.91rem;
   }
 
   .tools[role="group"] {
@@ -1379,17 +1746,30 @@ dialog.project-dialog p {
     flex: 1 1 130px;
   }
 
-  .card {
+  .grid,
+  .exp-grid,
+  .cert-grid {
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+
+  .card,
+  .cert-card {
     border-radius: 22px;
   }
 
   .cb {
-    padding: 18px 18px 20px;
+    padding: 16px 16px 18px;
+  }
+
+  .skills-grid {
+    gap: 10px;
+    grid-template-columns: 1fr;
   }
 
   .sc {
-    padding: 12px 14px;
-    border-radius: 18px;
+    padding: 11px 13px;
+    border-radius: 16px;
   }
 
   #contact .box {
@@ -1416,10 +1796,20 @@ dialog.project-dialog p {
   }
 
   dialog.project-dialog {
-    width: calc(100vw - 24px);
-    padding: 20px;
+    width: calc(100vw - 20px);
+    padding: 18px;
     border-radius: 22px;
     max-height: 88dvh;
+  }
+
+  .exp-media-slot,
+  .cert-modal-frame {
+    border-radius: 14px;
+    margin: 12px 0 14px;
+  }
+
+  dialog.project-dialog h3 {
+    font-size: 1.3rem;
   }
 
   dialog.project-dialog .cta {

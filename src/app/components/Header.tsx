@@ -13,6 +13,8 @@ const NAV_LINKS = [
   {href: '#projects', label: 'Projects'},
   {href: '#explorer', label: 'Explorer'},
   {href: '#about', label: 'About'},
+  {href: '#experience', label: 'Experience'},
+  {href: '#certificates', label: 'Certificates'},
   {href: '#skills', label: 'Skills'},
   {href: '#contact', label: 'Contact'},
 ];

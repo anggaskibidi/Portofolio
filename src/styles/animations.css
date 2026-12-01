@@ -316,3 +316,98 @@ html.theme-instant-vars .btn {
     transform: translate3d(0, 0, 0) scale(1);
   }
 }
+
+/* Experience Modal: Unique 3D Tilt-Unfold + 16:9 Photo Curtain Wipe */
+@keyframes expModalEnter {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(8deg) translate3d(0, 32px, 0) scale(0.93);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes expModalExit {
+  from {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(-5deg) translate3d(0, 18px, 0) scale(0.95);
+  }
+}
+
+@keyframes expPhotoUnfold {
+  from {
+    opacity: 0;
+    clip-path: inset(16% 6% 16% 6% round 18px);
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0% round 18px);
+    transform: scale(1);
+  }
+}
+
+/* Certificates: Diagonal Deal Reveal & Horizontal Ribbon Modal */
+.cert-card.rv:not(.in) {
+  opacity: 0;
+  transform: translate3d(-18px, 34px, 0) rotate(-3deg) scale(0.94);
+  filter: blur(3px);
+}
+
+.cert-card.rv.in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  filter: blur(0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s,
+    box-shadow 0.35s,
+    background 0.4s;
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+
+@keyframes certModalEnter {
+  from {
+    opacity: 0;
+    transform: scaleX(0.84) scaleY(0.94) translate3d(0, 14px, 0);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1) translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes certModalExit {
+  from {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+  }
+  to {
+    opacity: 0;
+    transform: scaleX(0.9) scaleY(0.96);
+  }
+}
+
+@keyframes certFrameReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+

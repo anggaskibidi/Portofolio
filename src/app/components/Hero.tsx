@@ -52,10 +52,10 @@ export function Hero() {
           <p className="lead">{PROFILE.heroLead}</p>
           <div className="cta">
             <a className="btn" href="#projects" onClick={triggerButtonRipple}>
-              Explore My Work
+              Lihat Karya
             </a>
             <a className="btn o" href="#contact" onClick={triggerButtonRipple}>
-              Get in Touch
+              Hubungi Saya
             </a>
           </div>
         </div>

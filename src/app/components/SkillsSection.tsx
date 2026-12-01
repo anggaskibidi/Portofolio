@@ -34,7 +34,11 @@ export function SkillsSection() {
         <IcedMatchaSvg />
       </div>
       <div className="eyebrow rv">Skills &amp; Tools</div>
-      <h2 className="rv">Yang sedang saya pelajari</h2>
+      <h2 className="rv">Teknologi &amp; alat yang dipelajari</h2>
+      <p className="section-intro rv">
+        Disusun berdasarkan proyek, latihan CTF, dan eksperimen yang pernah
+        dikerjakan—bukan klaim keahlian instan.
+      </p>
 
       <div id="sk">
         {SKILL_GROUPS.map((group) => (
