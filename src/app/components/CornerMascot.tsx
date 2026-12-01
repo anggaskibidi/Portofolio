@@ -1,8 +1,22 @@
 import {X} from 'lucide-react';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
+import {playClickSound} from '../utils/sound';
 
 export function CornerMascot() {
   const [bubbleOpen, setBubbleOpen] = useState(true);
+  const [gestureActive, setGestureActive] = useState(false);
+
+  useEffect(() => {
+    if (!gestureActive) return;
+    const timer = window.setTimeout(() => setGestureActive(false), 720);
+    return () => window.clearTimeout(timer);
+  }, [gestureActive]);
+
+  const handleToggle = () => {
+    playClickSound(bubbleOpen ? 'close' : 'open');
+    setBubbleOpen((prev) => !prev);
+    setGestureActive(true);
+  };
 
   return (
     <aside
@@ -18,7 +32,10 @@ export function CornerMascot() {
           <button
             type="button"
             className="mascot-close"
-            onClick={() => setBubbleOpen(false)}
+            onClick={() => {
+              playClickSound('close');
+              setBubbleOpen(false);
+            }}
             aria-label="Sembunyikan pesan"
             title="Tutup pesan"
           >
@@ -29,8 +46,8 @@ export function CornerMascot() {
 
       <button
         type="button"
-        className="mascot-avatar-btn"
-        onClick={() => setBubbleOpen((prev) => !prev)}
+        className={`mascot-avatar-btn${gestureActive ? ' is-gesturing' : ''}`}
+        onClick={handleToggle}
         aria-expanded={bubbleOpen}
         aria-label={
           bubbleOpen
@@ -43,12 +60,35 @@ export function CornerMascot() {
             : 'Klik untuk membuka pesan'
         }
       >
-        <img
-          src="/assets/aistudio/cover-2.thumb256_ae30bf20.png"
-          alt="Maskot catatan pengembangan"
-          className="mascot-img"
-          referrerPolicy="no-referrer"
-        />
+        <span className="mascot-kelir" aria-hidden="true" />
+        <span className="mascot-wayang-rig">
+          <img
+            src="/assets/aistudio/cover-2.thumb256_ae30bf20.png"
+            alt="Maskot catatan pengembangan"
+            className="mascot-img"
+            referrerPolicy="no-referrer"
+          />
+          <svg
+            className="mascot-cempurit"
+            viewBox="0 0 24 22"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 1v19"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M7 4.5c2.2 1.2 7.8 1.2 10 0"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
+            <circle cx="12" cy="19.5" r="2.2" fill="currentColor" />
+          </svg>
+        </span>
       </button>
     </aside>
   );

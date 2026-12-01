@@ -1,3 +1,4 @@
+import {Award} from 'lucide-react';
 import {useState, type CSSProperties} from 'react';
 import {PROFILE} from '../data/profile';
 import {triggerButtonRipple} from '../utils/ripple';
@@ -53,6 +54,14 @@ export function Hero() {
           <div className="cta">
             <a className="btn" href="#projects" onClick={triggerButtonRipple}>
               Lihat Karya
+            </a>
+            <a
+              className="btn s"
+              href="#certificates"
+              onClick={triggerButtonRipple}
+            >
+              <Award size={16} aria-hidden="true" />
+              <span>Lihat Sertifikat</span>
             </a>
             <a className="btn o" href="#contact" onClick={triggerButtonRipple}>
               Hubungi Saya

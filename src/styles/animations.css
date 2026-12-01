@@ -245,7 +245,11 @@ html.theme-instant-vars .btn {
   .matcha-steam,
   .matcha-corner,
   .matcha-edge,
-  .mascot-avatar-btn {
+  .mascot-avatar-btn,
+  .mascot-wayang-rig,
+  .mascot-kelir,
+  .about-pfp-halo,
+  .about-pfp-frame {
     animation: none !important;
   }
 }
@@ -410,4 +414,98 @@ html.theme-instant-vars .btn {
     transform: translate3d(0, 0, 0) scale(1);
   }
 }
+
+/* About PFP Organic Reveal */
+.about-pfp-showcase.rv:not(.in) .about-pfp-frame {
+  opacity: 0;
+  transform: scale(0.84) rotate(-8deg);
+  clip-path: circle(18% at 50% 50%);
+}
+
+.about-pfp-showcase.rv.in .about-pfp-frame {
+  animation: aboutPfpStageIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+@keyframes aboutPfpStageIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) rotate(-8deg);
+    clip-path: circle(22% at 50% 50%);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03) rotate(1.5deg);
+    clip-path: circle(78% at 50% 50%);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    clip-path: circle(100% at 50% 50%);
+  }
+}
+
+/* Corner Mascot: Wayang Kulit Dalang Articulation */
+@keyframes wayangDalang {
+  0%,
+  12% {
+    transform: perspective(260px) translate3d(0, 0, 0) rotate(0deg) rotateY(0deg);
+  }
+  20% {
+    transform: perspective(260px) translate3d(3px, -4px, 0) rotate(8deg) rotateY(-12deg);
+  }
+  28% {
+    transform: perspective(260px) translate3d(2px, -1px, 0) rotate(4deg) rotateY(-6deg);
+  }
+  36% {
+    transform: perspective(260px) translate3d(4px, -5px, 0) rotate(9deg) rotateY(-10deg);
+  }
+  46%,
+  56% {
+    transform: perspective(260px) translate3d(0, 0, 0) rotate(-3deg) rotateY(6deg);
+  }
+  64% {
+    transform: perspective(260px) translate3d(-3px, -4px, 0) rotate(-8deg) rotateY(13deg);
+  }
+  72% {
+    transform: perspective(260px) translate3d(2px, -6px, 0) rotate(5deg) rotateY(-6deg);
+  }
+  80% {
+    transform: perspective(260px) translate3d(-1px, -2px, 0) rotate(-3deg) rotateY(4deg);
+  }
+  90%,
+  100% {
+    transform: perspective(260px) translate3d(0, 0, 0) rotate(0deg) rotateY(0deg);
+  }
+}
+
+@keyframes wayangSabetan {
+  0% {
+    transform: perspective(260px) translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: perspective(260px) translate3d(4px, -8px, 0) rotate(13deg) rotateY(-18deg) scale(1.06);
+  }
+  55% {
+    transform: perspective(260px) translate3d(-3px, -5px, 0) rotate(-10deg) rotateY(14deg) scale(1.03);
+  }
+  80% {
+    transform: perspective(260px) translate3d(1px, -2px, 0) rotate(4deg) rotateY(-4deg);
+  }
+  100% {
+    transform: perspective(260px) translate3d(0, 0, 0) rotate(0deg) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes kelirGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateX(-50%) scale(0.95);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(-50%) scale(1.08);
+  }
+}
+
 
