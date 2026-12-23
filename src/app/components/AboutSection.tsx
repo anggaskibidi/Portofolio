@@ -1,10 +1,22 @@
 import {useState, type CSSProperties} from 'react';
-import {PROFILE, TIMELINE} from '../data/profile';
+import {
+  getLocalizedProfile,
+  getLocalizedTimeline,
+  UI_COPY,
+  type Language,
+} from '../i18n/translations';
 import {MatchaChasenSvg} from './MatchaOrnaments';
 
-export function AboutSection() {
+interface AboutSectionProps {
+  lang: Language;
+}
+
+export function AboutSection({lang}: AboutSectionProps) {
   const [avatarFailed, setAvatarFailed] = useState(false);
-  const showAvatar = Boolean(PROFILE.avatarUrl) && !avatarFailed;
+  const profile = getLocalizedProfile(lang);
+  const timeline = getLocalizedTimeline(lang);
+  const copy = UI_COPY[lang];
+  const showAvatar = Boolean(profile.avatarUrl) && !avatarFailed;
 
   return (
     <section className="wrap" id="about">
@@ -14,10 +26,10 @@ export function AboutSection() {
       <div className="cols">
         <div className="about-copy-col">
           <div className="rv">
-            <div className="eyebrow">About</div>
-            <h2>{PROFILE.aboutHeading}</h2>
-            <p>{PROFILE.aboutParagraphs[0]}</p>
-            <p style={{color: 'var(--muted)'}}>{PROFILE.aboutParagraphs[1]}</p>
+            <div className="eyebrow">{copy.sections.aboutEyebrow}</div>
+            <h2>{profile.aboutHeading}</h2>
+            <p>{profile.aboutParagraphs[0]}</p>
+            <p style={{color: 'var(--muted)'}}>{profile.aboutParagraphs[1]}</p>
           </div>
 
           <figure
@@ -29,8 +41,8 @@ export function AboutSection() {
               <div className="about-pfp-frame">
                 {showAvatar ? (
                   <img
-                    src={PROFILE.avatarUrl}
-                    alt={PROFILE.avatarAlt ?? PROFILE.brandName}
+                    src={profile.avatarUrl}
+                    alt={profile.avatarAlt ?? profile.brandName}
                     className="about-pfp-img"
                     loading="lazy"
                     referrerPolicy="no-referrer"
@@ -44,17 +56,17 @@ export function AboutSection() {
               </div>
             </div>
             <figcaption className="about-pfp-meta">
-              <strong>{PROFILE.brandName}</strong>
-              <span>{PROFILE.heroStatus}</span>
-              <small>Code · UI/UX · Linux &amp; CTF</small>
+              <strong>{profile.brandName}</strong>
+              <span>{profile.heroStatus}</span>
+              <small>{copy.sections.aboutMetaTagline}</small>
             </figcaption>
           </figure>
         </div>
 
         <ol className="tl" id="tl">
-          {TIMELINE.map((item, index) => (
+          {timeline.map((item, index) => (
             <li
-              key={item.title}
+              key={index}
               className="rv"
               style={{'--i': index} as CSSProperties}
             >

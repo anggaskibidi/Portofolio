@@ -1,9 +1,15 @@
 import {CATEGORIES, type ProjectItem} from '../data/projects';
+import {
+  getLocalizedCategory,
+  UI_COPY,
+  type Language,
+} from '../i18n/translations';
 import type {CategoryFilter, SortOption} from '../utils/projectFilters';
 import {MatchaSwirlCrestSvg} from './MatchaOrnaments';
 import {ProjectCard} from './ProjectCard';
 
 interface ProjectExplorerProps {
+  lang: Language;
   projects: ProjectItem[];
   activeCategory: CategoryFilter;
   searchQuery: string;
@@ -18,6 +24,7 @@ interface ProjectExplorerProps {
 const ALL_CATEGORIES: CategoryFilter[] = ['Semua', ...CATEGORIES];
 
 export function ProjectExplorer({
+  lang,
   projects,
   activeCategory,
   searchQuery,
@@ -28,15 +35,21 @@ export function ProjectExplorer({
   onResetFilters,
   onSelectProject,
 }: ProjectExplorerProps) {
+  const copy = UI_COPY[lang];
+
   return (
     <section className="wrap" id="explorer">
       <div className="matcha-corner matcha-corner-tr" aria-hidden="true">
         <MatchaSwirlCrestSvg />
       </div>
-      <div className="eyebrow rv">Explorer</div>
-      <h2 className="rv">Semua karya &amp; eksperimen</h2>
+      <div className="eyebrow rv">{copy.sections.explorerEyebrow}</div>
+      <h2 className="rv">{copy.sections.explorerTitle}</h2>
 
-      <div className="tools" role="group" aria-label="Filter kategori proyek">
+      <div
+        className="tools"
+        role="group"
+        aria-label={copy.explorer.filterGroupAria}
+      >
         {ALL_CATEGORIES.map((category) => (
           <button
             key={category}
@@ -45,7 +58,9 @@ export function ProjectExplorer({
             aria-pressed={activeCategory === category}
             onClick={() => onCategoryChange(category)}
           >
-            {category}
+            {category === 'Semua'
+              ? copy.explorer.allCategory
+              : getLocalizedCategory(category, lang)}
           </button>
         ))}
       </div>
@@ -56,17 +71,17 @@ export function ProjectExplorer({
           type="search"
           value={searchQuery}
           onChange={(event) => onSearchChange(event.target.value)}
-          placeholder="Cari proyek…"
-          aria-label="Cari proyek"
+          placeholder={copy.explorer.searchPlaceholder}
+          aria-label={copy.explorer.searchAria}
         />
         <select
           id="sort"
           value={sortBy}
           onChange={(event) => onSortChange(event.target.value as SortOption)}
-          aria-label="Urutkan"
+          aria-label={copy.explorer.sortAria}
         >
-          <option value="date">Terbaru</option>
-          <option value="cat">Kategori</option>
+          <option value="date">{copy.explorer.sortDate}</option>
+          <option value="cat">{copy.explorer.sortCat}</option>
         </select>
       </div>
 
@@ -75,6 +90,7 @@ export function ProjectExplorer({
           {projects.map((project, index) => (
             <ProjectCard
               key={project.id}
+              lang={lang}
               project={project}
               index={index}
               onSelect={onSelectProject}
@@ -84,10 +100,10 @@ export function ProjectExplorer({
       ) : (
         <div className="empty-state" id="all">
           <p className="empty" style={{margin: 0}}>
-            Tidak ada proyek yang cocok.
+            {copy.explorer.emptyMessage}
           </p>
           <button type="button" className="fc" onClick={onResetFilters}>
-            Reset filter
+            {copy.explorer.resetFilter}
           </button>
         </div>
       )}

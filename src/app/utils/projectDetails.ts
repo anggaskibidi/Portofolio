@@ -12,8 +12,20 @@ export interface ProjectDetailSection {
   body: string;
 }
 
+export type ProjectDetailHeadings = Record<ProjectDetailSection['key'], string>;
+
+const DEFAULT_HEADINGS: ProjectDetailHeadings = {
+  overview: 'Overview',
+  problemAndObjectives: 'Problem & Objectives',
+  developmentProcess: 'Development Process',
+  challengesAndSolutions: 'Challenges & Solutions',
+  finalResults: 'Final Results',
+  keyLearning: 'Key Learning',
+};
+
 export function buildProjectDetailSections(
   project: ProjectItem | null | undefined,
+  headings: ProjectDetailHeadings = DEFAULT_HEADINGS,
 ): {
   beforeStack: ProjectDetailSection[];
   afterStack: ProjectDetailSection[];
@@ -37,15 +49,15 @@ export function buildProjectDetailSections(
   };
 
   const beforeStack = [
-    pickSection('overview', 'Overview', details.overview),
+    pickSection('overview', headings.overview, details.overview),
     pickSection(
       'problemAndObjectives',
-      'Problem & Objectives',
+      headings.problemAndObjectives,
       details.problemAndObjectives,
     ),
     pickSection(
       'developmentProcess',
-      'Development Process',
+      headings.developmentProcess,
       details.developmentProcess,
     ),
   ].filter((item): item is ProjectDetailSection => item !== null);
@@ -53,11 +65,11 @@ export function buildProjectDetailSections(
   const afterStack = [
     pickSection(
       'challengesAndSolutions',
-      'Challenges & Solutions',
+      headings.challengesAndSolutions,
       details.challengesAndSolutions,
     ),
-    pickSection('finalResults', 'Final Results', details.finalResults),
-    pickSection('keyLearning', 'Key Learning', details.keyLearning),
+    pickSection('finalResults', headings.finalResults, details.finalResults),
+    pickSection('keyLearning', headings.keyLearning, details.keyLearning),
   ].filter((item): item is ProjectDetailSection => item !== null);
 
   return {beforeStack, afterStack};

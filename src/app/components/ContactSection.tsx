@@ -1,7 +1,11 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
-import {PROFILE} from '../data/profile';
+import {getLocalizedProfile, UI_COPY, type Language} from '../i18n/translations';
 import {triggerButtonRipple} from '../utils/ripple';
 import {MatchaBranchSvg} from './MatchaOrnaments';
+
+interface ContactSectionProps {
+  lang: Language;
+}
 
 function normalizeExternalUrl(rawUrl: string): string {
   const trimmed = rawUrl.trim();
@@ -24,9 +28,11 @@ function getSocialLabel(url: string): string {
   return 'LinkedIn ↗';
 }
 
-export function ContactSection() {
+export function ContactSection({lang}: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
+  const profile = getLocalizedProfile(lang);
+  const copy = UI_COPY[lang];
 
   useEffect(() => {
     return () => {
@@ -39,7 +45,7 @@ export function ContactSection() {
   const handleCopyEmail = async (event: MouseEvent<HTMLButtonElement>) => {
     triggerButtonRipple(event);
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
+      await navigator.clipboard.writeText(profile.email);
     } catch {
       // Clipboard may be unavailable in non-secure contexts
     }
@@ -53,8 +59,8 @@ export function ContactSection() {
     }, 1800);
   };
 
-  const githubHref = normalizeExternalUrl(PROFILE.githubUrl);
-  const socialHref = normalizeExternalUrl(PROFILE.linkedinUrl);
+  const githubHref = normalizeExternalUrl(profile.githubUrl);
+  const socialHref = normalizeExternalUrl(profile.linkedinUrl);
   const socialLabel = getSocialLabel(socialHref);
 
   return (
@@ -63,8 +69,8 @@ export function ContactSection() {
         <div className="matcha-contact-corner" aria-hidden="true">
           <MatchaBranchSvg />
         </div>
-        <h2>{PROFILE.contactHeading}</h2>
-        <p>{PROFILE.contactSubtitle}</p>
+        <h2>{profile.contactHeading}</h2>
+        <p>{profile.contactSubtitle}</p>
         <div className="cta" style={{justifyContent: 'center'}}>
           <button
             type="button"
@@ -72,7 +78,7 @@ export function ContactSection() {
             id="copy"
             onClick={handleCopyEmail}
           >
-            {copied ? 'Tersalin ✓' : 'Salin email'}
+            {copied ? copy.contact.copied : copy.contact.copyEmail}
           </button>
           <a
             className="btn o"

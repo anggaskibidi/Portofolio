@@ -4,7 +4,6 @@ import {BackToTop, CursorSpotlight} from './components/BackToTop';
 import {CertificateModal} from './components/CertificateModal';
 import {CertificatesSection} from './components/CertificatesSection';
 import {ContactSection} from './components/ContactSection';
-import {CornerMascot} from './components/CornerMascot';
 import {ExperienceModal} from './components/ExperienceModal';
 import {ExperienceSection} from './components/ExperienceSection';
 import {FeaturedProjects} from './components/FeaturedProjects';
@@ -16,12 +15,17 @@ import {MatchaViewportCorners} from './components/MatchaOrnaments';
 import {ProjectExplorer} from './components/ProjectExplorer';
 import {ProjectModal} from './components/ProjectModal';
 import {SkillsSection} from './components/SkillsSection';
-import type {CertificateItem} from './data/certificates';
-import type {ExperienceItem} from './data/profile';
-import {PROJECTS, type ProjectItem} from './data/projects';
+import {PROJECTS} from './data/projects';
 import {useReveal} from './hooks/useReveal';
 import {useScrollEffects} from './hooks/useScrollEffects';
 import {useTheme} from './hooks/useTheme';
+import {
+  getLocalizedCertificates,
+  getLocalizedExperiences,
+  getLocalizedProject,
+  UI_COPY,
+} from './i18n/translations';
+import {useLanguage} from './i18n/useLanguage';
 import {
   type CategoryFilter,
   type SortOption,
@@ -50,16 +54,20 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('date');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+  const [selectedProjectId, setSelectedProjectId] = useState<number | null>(
     null,
   );
-  const [selectedExperience, setSelectedExperience] =
-    useState<ExperienceItem | null>(null);
-  const [selectedCertificate, setSelectedCertificate] =
-    useState<CertificateItem | null>(null);
+  const [selectedExperienceId, setSelectedExperienceId] = useState<
+    string | null
+  >(null);
+  const [selectedCertificateId, setSelectedCertificateId] = useState<
+    string | null
+  >(null);
 
+  const {lang, toggleLanguage} = useLanguage();
   const {theme, toggleTheme} = useTheme();
   const {showBackToTop, scrollToTop} = useScrollEffects();
+  const copy = UI_COPY[lang];
 
   useEffect(() => {
     const handleGlobalClick = (event: MouseEvent) => {
@@ -83,16 +91,52 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [skipIntro]);
 
-  const featuredProjects = useMemo(() => getFeaturedProjects(PROJECTS), []);
+  const localizedProjects = useMemo(
+    () => PROJECTS.map((project) => getLocalizedProject(project, lang)),
+    [lang],
+  );
+
+  const featuredProjects = useMemo(
+    () => getFeaturedProjects(localizedProjects),
+    [localizedProjects],
+  );
 
   const filteredProjects = useMemo(
     () =>
-      filterAndSortProjects(PROJECTS, {
+      filterAndSortProjects(localizedProjects, {
         category: activeCategory,
         query: searchQuery,
         sortBy,
       }),
-    [activeCategory, searchQuery, sortBy],
+    [localizedProjects, activeCategory, searchQuery, sortBy],
+  );
+
+  const selectedProject = useMemo(
+    () =>
+      selectedProjectId !== null
+        ? (localizedProjects.find((p) => p.id === selectedProjectId) ?? null)
+        : null,
+    [localizedProjects, selectedProjectId],
+  );
+
+  const selectedExperience = useMemo(
+    () =>
+      selectedExperienceId !== null
+        ? (getLocalizedExperiences(lang).find(
+            (item) => item.id === selectedExperienceId,
+          ) ?? null)
+        : null,
+    [lang, selectedExperienceId],
+  );
+
+  const selectedCertificate = useMemo(
+    () =>
+      selectedCertificateId !== null
+        ? (getLocalizedCertificates(lang).find(
+            (item) => item.id === selectedCertificateId,
+          ) ?? null)
+        : null,
+    [lang, selectedCertificateId],
   );
 
   useReveal(revealLive, filteredProjects);
@@ -110,18 +154,22 @@ export default function App() {
       <MatchaViewportCorners />
 
       <Header
+        lang={lang}
+        onToggleLang={toggleLanguage}
         theme={theme}
         onToggleTheme={toggleTheme}
         instantHeader={skipIntro}
       />
 
-      <main>
-        <Hero />
+      <main className="lang-fade-target">
+        <Hero lang={lang} />
         <FeaturedProjects
+          lang={lang}
           projects={featuredProjects}
-          onSelectProject={setSelectedProject}
+          onSelectProject={(project) => setSelectedProjectId(project.id)}
         />
         <ProjectExplorer
+          lang={lang}
           projects={filteredProjects}
           activeCategory={activeCategory}
           searchQuery={searchQuery}
@@ -130,29 +178,45 @@ export default function App() {
           onSearchChange={setSearchQuery}
           onSortChange={setSortBy}
           onResetFilters={handleResetFilters}
-          onSelectProject={setSelectedProject}
+          onSelectProject={(project) => setSelectedProjectId(project.id)}
         />
-        <AboutSection />
-        <ExperienceSection onSelectExperience={setSelectedExperience} />
-        <CertificatesSection onSelectCertificate={setSelectedCertificate} />
-        <SkillsSection />
-        <ContactSection />
+        <AboutSection lang={lang} />
+        <ExperienceSection
+          lang={lang}
+          onSelectExperience={(experience) =>
+            setSelectedExperienceId(experience.id)
+          }
+        />
+        <CertificatesSection
+          lang={lang}
+          onSelectCertificate={(certificate) =>
+            setSelectedCertificateId(certificate.id)
+          }
+        />
+        <SkillsSection lang={lang} />
+        <ContactSection lang={lang} />
       </main>
 
-      <Footer />
-      <CornerMascot />
-      <BackToTop visible={showBackToTop} onClick={scrollToTop} />
+      <Footer lang={lang} />
+      <BackToTop
+        visible={showBackToTop}
+        onClick={scrollToTop}
+        ariaLabel={copy.backToTopAria}
+      />
       <ProjectModal
+        lang={lang}
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        onClose={() => setSelectedProjectId(null)}
       />
       <ExperienceModal
+        lang={lang}
         experience={selectedExperience}
-        onClose={() => setSelectedExperience(null)}
+        onClose={() => setSelectedExperienceId(null)}
       />
       <CertificateModal
+        lang={lang}
         certificate={selectedCertificate}
-        onClose={() => setSelectedCertificate(null)}
+        onClose={() => setSelectedCertificateId(null)}
       />
       <Analytics />
       <SpeedInsights />

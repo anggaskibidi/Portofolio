@@ -1,9 +1,11 @@
 import {Award, Clock, X} from 'lucide-react';
 import {useEffect, useRef, useState} from 'react';
 import type {CertificateItem} from '../data/certificates';
+import {UI_COPY, type Language} from '../i18n/translations';
 import {triggerButtonRipple} from '../utils/ripple';
 
 interface CertificateModalProps {
+  lang: Language;
   certificate: CertificateItem | null;
   onClose: () => void;
 }
@@ -11,6 +13,7 @@ interface CertificateModalProps {
 const MODAL_EXIT_DURATION_MS = 240;
 
 export function CertificateModal({
+  lang,
   certificate,
   onClose,
 }: CertificateModalProps) {
@@ -21,6 +24,7 @@ export function CertificateModal({
   );
   const [isClosing, setIsClosing] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
+  const copy = UI_COPY[lang];
 
   useEffect(() => {
     setImageFailed(false);
@@ -116,7 +120,7 @@ export function CertificateModal({
               className="ib"
               id="x"
               onClick={onClose}
-              aria-label="Tutup detail sertifikat"
+              aria-label={copy.modals.closeCertificateAria}
             >
               <X size={18} aria-hidden="true" />
             </button>
@@ -128,6 +132,7 @@ export function CertificateModal({
                 src={activeCert.imageUrl}
                 alt={activeCert.imageAlt ?? activeCert.title}
                 className="cert-modal-img"
+                referrerPolicy="no-referrer"
                 onError={() => setImageFailed(true)}
               />
             ) : (
@@ -140,15 +145,19 @@ export function CertificateModal({
                   )}
                 </div>
                 <span className="cert-slot-tag">
-                  {activeCert.comingSoon ? 'Coming Soon' : activeCert.slotLabel}
+                  {activeCert.comingSoon
+                    ? copy.cards.comingSoonBadge
+                    : activeCert.slotLabel}
                 </span>
-                <p>Sertifikat ini akan segera ditambahkan.</p>
+                <p>{copy.modals.certComingSoonDesc}</p>
               </div>
             )}
           </div>
 
           <h3 id="cert-dlg-title">{activeCert.title}</h3>
-          <p className="dialog-role">Penerbit: {activeCert.issuer}</p>
+          <p className="dialog-role">
+            {copy.modals.issuerLabel}: {activeCert.issuer}
+          </p>
           <p className="dialog-lead">{activeCert.description}</p>
 
           {activeCert.credentialUrl && (
@@ -160,7 +169,9 @@ export function CertificateModal({
                 rel="noopener noreferrer"
                 onClick={triggerButtonRipple}
               >
-                {isPdf ? 'Buka PDF Asli ↗' : 'Lihat Kredensial ↗'}
+                {isPdf
+                  ? copy.modals.openPdfLabel
+                  : copy.modals.viewCredentialLabel}
               </a>
             </div>
           )}

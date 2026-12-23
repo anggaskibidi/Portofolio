@@ -206,6 +206,65 @@ html.theme-instant-vars .btn {
   animation: themeIconPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Smooth Language Switching Text Transition */
+.lang-fade-target,
+.nav-menu,
+.site-footer .wrap,
+.dialog-content-flow,
+.exp-dialog-flow,
+.cert-dialog-flow {
+  transition:
+    opacity 0.165s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.165s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.165s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.is-lang-switching .lang-fade-target,
+html.is-lang-switching .nav-menu,
+html.is-lang-switching .site-footer .wrap,
+html.is-lang-switching .dialog-content-flow,
+html.is-lang-switching .exp-dialog-flow,
+html.is-lang-switching .cert-dialog-flow {
+  opacity: 0;
+  filter: blur(2.5px);
+  transform: translate3d(0, -4px, 0);
+}
+
+@keyframes langTextEnter {
+  from {
+    opacity: 0;
+    filter: blur(2.5px);
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html.is-lang-entering .lang-fade-target,
+html.is-lang-entering .nav-menu,
+html.is-lang-entering .site-footer .wrap,
+html.is-lang-entering .dialog-content-flow,
+html.is-lang-entering .exp-dialog-flow,
+html.is-lang-entering .cert-dialog-flow {
+  animation: langTextEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-lang-switching .lang-fade-target,
+  html.is-lang-switching .nav-menu,
+  html.is-lang-switching .site-footer .wrap,
+  html.is-lang-switching .dialog-content-flow,
+  html.is-lang-switching .exp-dialog-flow,
+  html.is-lang-switching .cert-dialog-flow {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
 /* Matcha Corner Printilan Motion */
 @keyframes matchaFloat {
   0%,

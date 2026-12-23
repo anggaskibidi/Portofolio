@@ -1,21 +1,32 @@
 import {Clock, X} from 'lucide-react';
 import {useEffect, useRef, useState} from 'react';
 import type {ExperienceItem} from '../data/profile';
+import {
+  getLocalizedExperienceType,
+  UI_COPY,
+  type Language,
+} from '../i18n/translations';
 
 interface ExperienceModalProps {
+  lang: Language;
   experience: ExperienceItem | null;
   onClose: () => void;
 }
 
 const MODAL_EXIT_DURATION_MS = 260;
 
-export function ExperienceModal({experience, onClose}: ExperienceModalProps) {
+export function ExperienceModal({
+  lang,
+  experience,
+  onClose,
+}: ExperienceModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeTimerRef = useRef<number | null>(null);
   const [renderedExperience, setRenderedExperience] =
     useState<ExperienceItem | null>(experience);
   const [isClosing, setIsClosing] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
+  const copy = UI_COPY[lang];
 
   useEffect(() => {
     setImageFailed(false);
@@ -100,7 +111,9 @@ export function ExperienceModal({experience, onClose}: ExperienceModalProps) {
         <div className="exp-dialog-flow">
           <div className="dialog-head">
             <div className="meta" style={{flex: 1}}>
-              <span className="exp-badge">{activeItem.type}</span>
+              <span className="st">
+                {getLocalizedExperienceType(activeItem.type, lang)}
+              </span>
               <span>{activeItem.period}</span>
             </div>
             <button
@@ -108,7 +121,7 @@ export function ExperienceModal({experience, onClose}: ExperienceModalProps) {
               className="ib"
               id="x"
               onClick={onClose}
-              aria-label="Tutup detail pengalaman"
+              aria-label={copy.modals.closeExperienceAria}
             >
               <X size={18} aria-hidden="true" />
             </button>
@@ -120,6 +133,7 @@ export function ExperienceModal({experience, onClose}: ExperienceModalProps) {
                 src={activeItem.imageUrl}
                 alt={activeItem.imageAlt ?? activeItem.title}
                 className="exp-media-img"
+                referrerPolicy="no-referrer"
                 onError={() => setImageFailed(true)}
               />
             ) : (
@@ -128,7 +142,7 @@ export function ExperienceModal({experience, onClose}: ExperienceModalProps) {
                   <Clock size={20} />
                 </div>
                 <span className="exp-media-ratio">COMING SOON</span>
-                <p>Dokumentasi foto belum ditambahkan.</p>
+                <p>{copy.modals.photoComingSoon}</p>
               </div>
             )}
           </div>
@@ -138,18 +152,18 @@ export function ExperienceModal({experience, onClose}: ExperienceModalProps) {
           )}
 
           <h3 id="exp-dlg-title">{activeItem.title}</h3>
-          <p className="exp-context" style={{marginBottom: '12px'}}>
+          <p className="dialog-role" style={{marginBottom: '12px'}}>
             {activeItem.context}
           </p>
 
           <div className="dialog-section">
-            <h4>Cerita &amp; Detail</h4>
+            <h4>{copy.modals.storyHeading}</h4>
             <p className="dialog-lead">{activeItem.fullDescription}</p>
           </div>
 
           {activeItem.highlights.length > 0 && (
             <div className="dialog-section">
-              <h4>Poin Penting</h4>
+              <h4>{copy.modals.expHighlightsHeading}</h4>
               <ul className="dialog-list">
                 {activeItem.highlights.map((point) => (
                   <li key={point}>{point}</li>

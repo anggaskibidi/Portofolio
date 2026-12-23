@@ -127,7 +127,7 @@ export function classifyClickSound(element: Element | null): ClickSoundKind | nu
   }
 
   const id = interactive.id;
-  if (id === 'theme') {
+  if (id === 'theme' || id === 'lang') {
     return 'toggle';
   }
   if (id === 'copy' || id === 'leaf') {

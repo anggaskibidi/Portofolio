@@ -1,23 +1,30 @@
 import {X} from 'lucide-react';
 import {useEffect, useRef, useState} from 'react';
 import type {ProjectItem} from '../data/projects';
+import {
+  getLocalizedCategory,
+  UI_COPY,
+  type Language,
+} from '../i18n/translations';
 import {buildProjectDetailSections} from '../utils/projectDetails';
 import {triggerButtonRipple} from '../utils/ripple';
 
 interface ProjectModalProps {
+  lang: Language;
   project: ProjectItem | null;
   onClose: () => void;
 }
 
 const MODAL_EXIT_DURATION_MS = 230;
 
-export function ProjectModal({project, onClose}: ProjectModalProps) {
+export function ProjectModal({lang, project, onClose}: ProjectModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeTimerRef = useRef<number | null>(null);
   const [renderedProject, setRenderedProject] = useState<ProjectItem | null>(
     project,
   );
   const [isClosing, setIsClosing] = useState(false);
+  const copy = UI_COPY[lang];
 
   useEffect(() => {
     return () => {
@@ -75,7 +82,10 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
   }, [project]);
 
   const activeProject = project ?? renderedProject;
-  const {beforeStack, afterStack} = buildProjectDetailSections(activeProject);
+  const {beforeStack, afterStack} = buildProjectDetailSections(
+    activeProject,
+    copy.projectDetailHeadings,
+  );
   const highlights = activeProject?.details?.highlights ?? [];
   const role = activeProject?.details?.role?.trim();
   const aiNote = activeProject?.details?.aiNote?.trim();
@@ -107,7 +117,8 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
           <div className="dialog-head">
             <div className="meta" style={{flex: 1}}>
               <span>
-                {activeProject.cat} · {activeProject.date}
+                {getLocalizedCategory(activeProject.cat, lang)} ·{' '}
+                {activeProject.date}
               </span>
               <span className="st">{activeProject.status}</span>
             </div>
@@ -116,14 +127,18 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
               className="ib"
               id="x"
               onClick={onClose}
-              aria-label="Tutup detail proyek"
+              aria-label={copy.modals.closeProjectAria}
             >
               <X size={18} aria-hidden="true" />
             </button>
           </div>
 
           <h3 id="dlg-title">{activeProject.title}</h3>
-          {role && <p className="dialog-role">Peran: {role}</p>}
+          {role && (
+            <p className="dialog-role">
+              {copy.modals.roleLabel}: {role}
+            </p>
+          )}
           <p className="dialog-lead">{activeProject.desc}</p>
 
           {beforeStack.map((section) => (
@@ -135,7 +150,7 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
 
           {highlights.length > 0 && (
             <div className="dialog-section">
-              <h4>Poin &amp; Fitur Utama</h4>
+              <h4>{copy.modals.highlightsHeading}</h4>
               <ul className="dialog-list">
                 {highlights.map((item) => (
                   <li key={item}>{item}</li>
@@ -146,7 +161,7 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
 
           {activeProject.stack.length > 0 && (
             <div className="dialog-section">
-              <h4>Tools &amp; Technologies</h4>
+              <h4>{copy.modals.toolsHeading}</h4>
               <div className="tags" style={{marginTop: '8px'}}>
                 {activeProject.stack.map((tech) => (
                   <code key={tech}>{tech}</code>
@@ -178,16 +193,16 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
                   rel="noopener noreferrer"
                   onClick={triggerButtonRipple}
                 >
-                  Repository ↗
+                  {copy.modals.repoLabel}
                 </a>
               ) : activeProject.repoPending ? (
                 <button
                   type="button"
                   className="btn o"
                   disabled
-                  title="Repository akan segera dipublikasikan"
+                  title={copy.modals.repoPendingTitle}
                 >
-                  Repository (Segera)
+                  {copy.modals.repoPendingLabel}
                 </button>
               ) : null}
 
@@ -199,7 +214,7 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
                   rel="noopener noreferrer"
                   onClick={triggerButtonRipple}
                 >
-                  Live demo ↗
+                  {copy.modals.liveDemoLabel}
                 </a>
               )}
             </div>

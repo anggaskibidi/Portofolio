@@ -4,16 +4,21 @@ import {useEffect, useRef} from 'react';
 interface BackToTopProps {
   visible: boolean;
   onClick: () => void;
+  ariaLabel?: string;
 }
 
-export function BackToTop({visible, onClick}: BackToTopProps) {
+export function BackToTop({
+  visible,
+  onClick,
+  ariaLabel = 'Back to top',
+}: BackToTopProps) {
   return (
     <button
       type="button"
       className={`ib${visible ? ' show' : ''}`}
       id="top"
       onClick={onClick}
-      aria-label="Kembali ke atas"
+      aria-label={ariaLabel}
       tabIndex={visible ? 0 : -1}
     >
       <ArrowUp size={18} aria-hidden="true" />

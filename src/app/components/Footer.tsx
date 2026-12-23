@@ -1,33 +1,39 @@
 import {useState} from 'react';
-import {PROFILE} from '../data/profile';
+import {getLocalizedProfile, UI_COPY, type Language} from '../i18n/translations';
 import {MatchaTwinLeafIcon} from './MatchaOrnaments';
 
-export function Footer() {
+interface FooterProps {
+  lang: Language;
+}
+
+export function Footer({lang}: FooterProps) {
   const [rotation, setRotation] = useState(0);
   const currentYear = new Date().getFullYear();
+  const profile = getLocalizedProfile(lang);
+  const copy = UI_COPY[lang];
 
   return (
     <footer className="site-footer">
       <div className="wrap">
         <div>
-          <b style={{color: 'var(--text)'}}>{PROFILE.footerBrand}</b> · Building
-          things with code, creativity, and curiosity.
+          <b style={{color: 'var(--text)'}}>{profile.footerBrand}</b> ·{' '}
+          {copy.footer.tagline}
           <br />© <span id="yr">{currentYear}</span> Angga
         </div>
 
-        <nav aria-label="Navigasi footer">
-          <a href="#projects">Projects</a>
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#certificates">Certificates</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
+        <nav aria-label={copy.footer.navAriaLabel}>
+          <a href="#projects">{copy.nav.projects}</a>
+          <a href="#about">{copy.nav.about}</a>
+          <a href="#experience">{copy.nav.experience}</a>
+          <a href="#certificates">{copy.nav.certificates}</a>
+          <a href="#skills">{copy.nav.skills}</a>
+          <a href="#contact">{copy.nav.contact}</a>
         </nav>
 
         <button
           type="button"
           id="leaf"
-          aria-label="Putar daun matcha"
+          aria-label={copy.footer.leafAriaLabel}
           onClick={() => setRotation((prev) => prev + 360)}
           style={{transform: `rotate(${rotation}deg)`}}
         >

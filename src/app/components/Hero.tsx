@@ -1,8 +1,12 @@
 import {Award} from 'lucide-react';
 import {useState, type CSSProperties} from 'react';
-import {PROFILE} from '../data/profile';
+import {getLocalizedProfile, UI_COPY, type Language} from '../i18n/translations';
 import {triggerButtonRipple} from '../utils/ripple';
 import {MatchaBranchSvg, MatchaSwirlCrestSvg} from './MatchaOrnaments';
+
+interface HeroProps {
+  lang: Language;
+}
 
 const AMBIENT_DOTS = [
   {left: '6%', bottom: '12%', delay: '0s'},
@@ -13,9 +17,11 @@ const AMBIENT_DOTS = [
   {left: '93%', bottom: '6%', delay: '-7s'},
 ];
 
-export function Hero() {
+export function Hero({lang}: HeroProps) {
   const [avatarFailed, setAvatarFailed] = useState(false);
-  const showAvatar = Boolean(PROFILE.avatarUrl) && !avatarFailed;
+  const profile = getLocalizedProfile(lang);
+  const copy = UI_COPY[lang];
+  const showAvatar = Boolean(profile.avatarUrl) && !avatarFailed;
 
   return (
     <section className="wrap" id="home">
@@ -43,17 +49,13 @@ export function Hero() {
 
       <div id="hero">
         <div className="rv">
-          <div className="chip">
-            <span className="pulse" aria-hidden="true" />
-            {PROFILE.heroStatus}
-          </div>
           <h1>
-            {PROFILE.heroGreeting} <em>{PROFILE.heroName}</em>
+            {profile.heroGreeting} <em>{profile.heroName}</em>
           </h1>
-          <p className="lead">{PROFILE.heroLead}</p>
+          <p className="lead">{profile.heroLead}</p>
           <div className="cta">
             <a className="btn" href="#projects" onClick={triggerButtonRipple}>
-              Lihat Karya
+              {copy.hero.viewWork}
             </a>
             <a
               className="btn s"
@@ -61,10 +63,10 @@ export function Hero() {
               onClick={triggerButtonRipple}
             >
               <Award size={16} aria-hidden="true" />
-              <span>Lihat Sertifikat</span>
+              <span>{copy.hero.viewCertificates}</span>
             </a>
             <a className="btn o" href="#contact" onClick={triggerButtonRipple}>
-              Hubungi Saya
+              {copy.hero.getInTouch}
             </a>
           </div>
         </div>
@@ -81,8 +83,8 @@ export function Hero() {
             <div className={`blob b1${showAvatar ? ' has-avatar' : ''}`}>
               {showAvatar ? (
                 <img
-                  src={PROFILE.avatarUrl}
-                  alt={PROFILE.avatarAlt ?? PROFILE.brandName}
+                  src={profile.avatarUrl}
+                  alt={profile.avatarAlt ?? profile.brandName}
                   className="avatar-img"
                   referrerPolicy="no-referrer"
                   onError={() => setAvatarFailed(true)}
@@ -92,7 +94,7 @@ export function Hero() {
               )}
             </div>
             <div className="blob b2" aria-hidden="true" />
-            {PROFILE.floatingBadges.map((badge) => (
+            {profile.floatingBadges.map((badge) => (
               <span
                 key={badge.label}
                 className="badge"
