@@ -29,6 +29,7 @@ export function Header({
     {href: '#experience', label: copy.nav.experience},
     {href: '#certificates', label: copy.nav.certificates},
     {href: '#skills', label: copy.nav.skills},
+    {href: '#guestbook', label: copy.nav.guestbook},
     {href: '#contact', label: copy.nav.contact},
   ];
 

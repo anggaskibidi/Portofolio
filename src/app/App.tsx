@@ -8,6 +8,8 @@ import {ExperienceModal} from './components/ExperienceModal';
 import {ExperienceSection} from './components/ExperienceSection';
 import {FeaturedProjects} from './components/FeaturedProjects';
 import {Footer} from './components/Footer';
+import {GuestbookErrorBoundary} from './components/GuestbookErrorBoundary';
+import {GuestbookSection} from './components/GuestbookSection';
 import {Header} from './components/Header';
 import {Hero} from './components/Hero';
 import {IntroCurtain} from './components/IntroCurtain';
@@ -194,6 +196,13 @@ export default function App() {
           }
         />
         <SkillsSection lang={lang} />
+        <GuestbookErrorBoundary
+          fallbackTitle={copy.guestbook.boundaryTitle}
+          fallbackText={copy.guestbook.boundaryText}
+          retryLabel={copy.guestbook.retry}
+        >
+          <GuestbookSection lang={lang} />
+        </GuestbookErrorBoundary>
         <ContactSection lang={lang} />
       </main>
 

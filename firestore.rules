@@ -1,0 +1,95 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'zaskiaskibidi@gmail.com'
+          || request.auth.token.email == 'anggasubekti996@gmail.com'
+        );
+    }
+
+    function isValidGuestbookEntry(data) {
+      return data.keys().hasAll([
+          'name',
+          'message',
+          'parentId',
+          'isOwner',
+          'ownerUid',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'name',
+          'message',
+          'parentId',
+          'isOwner',
+          'ownerUid',
+          'createdAt'
+        ])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 40
+        && data.message is string
+        && data.message.size() >= 1
+        && data.message.size() <= 1000
+        && (data.parentId == null || isValidId(data.parentId))
+        && data.isOwner is bool
+        && (
+          data.ownerUid == null
+          || (data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128)
+        )
+        && data.createdAt == request.time
+        && (
+          (data.isOwner == false && data.ownerUid == null)
+          || (data.isOwner == true && isOwner() && data.ownerUid == request.auth.uid)
+        );
+    }
+
+    function isValidParentReference(parentId) {
+      return parentId == null
+        || (
+          exists(/databases/$(database)/documents/guestbook/$(parentId))
+          && get(/databases/$(database)/documents/guestbook/$(parentId)).data.parentId == null
+        );
+    }
+
+    match /guestbook/{entryId} {
+      // Public guestbook (no PII stored); strictly bounded queries only
+      allow get: if isValidId(entryId);
+      allow list: if request.query.limit <= 100;
+
+      // Anyone can comment or reply (single-level nesting); only verified Owner can set isOwner == true
+      allow create: if isValidId(entryId)
+        && isValidGuestbookEntry(incoming())
+        && isValidParentReference(incoming().parentId);
+
+      // Comments are immutable after creation
+      allow update: if false;
+
+      // Only the verified Owner can delete comments or replies
+      allow delete: if isOwner() && isValidId(entryId);
+    }
+  }
+}

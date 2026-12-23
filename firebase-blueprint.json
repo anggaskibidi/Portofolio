@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "GuestbookEntry": {
+      "title": "Guestbook Entry",
+      "description": "A public guestbook comment or reply posted without login, with optional verified Owner badge.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Public display name chosen by the visitor or owner."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Plain text message that may include registered :shortcode: custom emoji tokens."
+        },
+        "parentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Null for top-level comments; references parent document ID for single-level replies."
+        },
+        "isOwner": {
+          "type": "boolean",
+          "description": "True only when created by a verified Owner Google account."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Null for public guests; matches request.auth.uid when isOwner is true."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned Firestore timestamp enforced via request.time."
+        }
+      },
+      "required": ["name", "message", "parentId", "isOwner", "ownerUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/guestbook/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/GuestbookEntry"
+      },
+      "description": "Public guestbook comments and single-level replies stored in a flat collection for single-listener real-time sync."
+    }
+  }
+}

@@ -26,6 +26,7 @@ export interface UiCopy {
     experience: string;
     certificates: string;
     skills: string;
+    guestbook: string;
     contact: string;
   };
   themeToggle: {
@@ -113,6 +114,60 @@ export interface UiCopy {
     finalResults: string;
     keyLearning: string;
   };
+  guestbook: {
+    eyebrow: string;
+    titleLead: string;
+    titleAccent: string;
+    intro: string;
+    composeTitle: string;
+    composeSubtitle: string;
+    feedTitle: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    replyLabel: (name: string) => string;
+    replyPlaceholder: string;
+    emojiButton: string;
+    emojiPickerTitle: string;
+    emojiEmpty: string;
+    submit: string;
+    replySubmit: string;
+    sending: string;
+    cooldown: (seconds: number) => string;
+    postSuccess: string;
+    replySuccess: string;
+    reply: string;
+    cancel: string;
+    delete: string;
+    deleteAria: string;
+    confirmDelete: string;
+    deleting: string;
+    retry: string;
+    emptyFeed: string;
+    boundaryTitle: string;
+    boundaryText: string;
+    owner: {
+      badge: string;
+      signIn: string;
+      signOut: string;
+      switchAccount: string;
+      signedInLabel: string;
+      notAuthorized: string;
+      signInCancelled: string;
+    };
+    errors: {
+      nameRequired: string;
+      nameTooLong: string;
+      messageRequired: string;
+      messageTooLong: string;
+      loadFailed: string;
+      sendFailed: string;
+      deleteFailed: string;
+      quotaExceeded: string;
+      generic: string;
+    };
+  };
   contact: {
     copyEmail: string;
     copied: string;
@@ -139,6 +194,7 @@ export const UI_COPY: Record<Language, UiCopy> = {
       experience: 'Experience',
       certificates: 'Certificates',
       skills: 'Skills',
+      guestbook: 'Guestbook',
       contact: 'Contact',
     },
     themeToggle: {
@@ -228,6 +284,60 @@ export const UI_COPY: Record<Language, UiCopy> = {
       finalResults: 'Where It’s At',
       keyLearning: 'What I Learned',
     },
+    guestbook: {
+      eyebrow: 'Guestbook',
+      titleLead: 'Leave a',
+      titleAccent: 'mark.',
+      intro: 'Got a thought, feedback, or just wanna say hi? Drop a note here—no login needed.',
+      composeTitle: 'Write a note',
+      composeSubtitle: 'Pick a name and join the chat.',
+      feedTitle: 'Recent notes',
+      nameLabel: 'Name',
+      namePlaceholder: 'Your name',
+      messageLabel: 'Comment',
+      messagePlaceholder: 'Write your message here…',
+      replyLabel: (name) => `Reply to ${name}`,
+      replyPlaceholder: 'Write a reply…',
+      emojiButton: 'Stickers',
+      emojiPickerTitle: 'Pick a custom emoji',
+      emojiEmpty: 'No custom PNG stickers added yet.',
+      submit: 'Post note',
+      replySubmit: 'Send reply',
+      sending: 'Sending…',
+      cooldown: (seconds) => `Wait ${seconds}s`,
+      postSuccess: 'Note posted!',
+      replySuccess: 'Reply posted!',
+      reply: 'Reply',
+      cancel: 'Cancel',
+      delete: 'Delete',
+      deleteAria: 'Delete this message',
+      confirmDelete: 'Confirm',
+      deleting: 'Deleting…',
+      retry: 'Try again',
+      emptyFeed: 'Nothing here yet—be the first to leave a note!',
+      boundaryTitle: 'Guestbook hit a hiccup',
+      boundaryText: 'Couldn’t display comments right now. Give it another try in a moment.',
+      owner: {
+        badge: 'Owner',
+        signIn: 'Owner sign in',
+        signOut: 'Sign out',
+        switchAccount: 'Switch account',
+        signedInLabel: 'Signed in as Owner',
+        notAuthorized: 'This Google account isn’t listed as the owner. You can still post as a guest.',
+        signInCancelled: 'Sign-in was closed before finishing.',
+      },
+      errors: {
+        nameRequired: 'Drop a name first.',
+        nameTooLong: 'Name can’t be longer than 40 characters.',
+        messageRequired: 'Write a quick message before posting.',
+        messageTooLong: 'Message is limited to 1000 characters.',
+        loadFailed: 'Couldn’t load comments right now.',
+        sendFailed: 'Couldn’t send your note. Try again in a bit.',
+        deleteFailed: 'Couldn’t delete that message.',
+        quotaExceeded: 'Daily guestbook limit reached—resets tomorrow (midnight Pacific).',
+        generic: 'Double-check your name and message, then try again.',
+      },
+    },
     contact: {
       copyEmail: 'Copy email',
       copied: 'Copied ✓',
@@ -253,6 +363,7 @@ export const UI_COPY: Record<Language, UiCopy> = {
       experience: 'Experience',
       certificates: 'Certificates',
       skills: 'Skills',
+      guestbook: 'Guestbook',
       contact: 'Contact',
     },
     themeToggle: {
@@ -341,6 +452,60 @@ export const UI_COPY: Record<Language, UiCopy> = {
       challengesAndSolutions: 'Challenges & Solutions',
       finalResults: 'Final Results',
       keyLearning: 'Key Learning',
+    },
+    guestbook: {
+      eyebrow: 'Ruang Komentar',
+      titleLead: 'Tinggalkan',
+      titleAccent: 'jejak.',
+      intro: 'Ada pendapat atau sekadar ingin menyapa? Tulis pesanmu di sini tanpa perlu login.',
+      composeTitle: 'Tulis komentar',
+      composeSubtitle: 'Isi nama dan pesanmu untuk ikut berbincang.',
+      feedTitle: 'Obrolan terbaru',
+      nameLabel: 'Nama',
+      namePlaceholder: 'Nama kamu',
+      messageLabel: 'Komentar',
+      messagePlaceholder: 'Tulis pesan di sini…',
+      replyLabel: (name) => `Balas ${name}`,
+      replyPlaceholder: 'Tulis balasan…',
+      emojiButton: 'Stiker',
+      emojiPickerTitle: 'Pilih emoji custom',
+      emojiEmpty: 'Belum ada stiker PNG custom yang ditambahkan.',
+      submit: 'Kirim komentar',
+      replySubmit: 'Kirim balasan',
+      sending: 'Mengirim…',
+      cooldown: (seconds) => `Tunggu ${seconds}d`,
+      postSuccess: 'Komentar berhasil dikirim.',
+      replySuccess: 'Balasan berhasil dikirim.',
+      reply: 'Balas',
+      cancel: 'Batal',
+      delete: 'Hapus',
+      deleteAria: 'Hapus pesan ini',
+      confirmDelete: 'Yakin hapus',
+      deleting: 'Menghapus…',
+      retry: 'Coba lagi',
+      emptyFeed: 'Belum ada komentar nih—jadi yang pertama menyapa!',
+      boundaryTitle: 'Ruang komentar lagi bermasalah',
+      boundaryText: 'Komentar belum bisa ditampilkan sekarang. Coba muat ulang sebentar lagi.',
+      owner: {
+        badge: 'Pemilik',
+        signIn: 'Login pemilik',
+        signOut: 'Keluar',
+        switchAccount: 'Ganti akun',
+        signedInLabel: 'Masuk sebagai Pemilik',
+        notAuthorized: 'Akun Google ini bukan akun pemilik. Kamu tetap bisa komentar sebagai tamu.',
+        signInCancelled: 'Login dibatalkan sebelum selesai.',
+      },
+      errors: {
+        nameRequired: 'Isi nama kamu dulu ya.',
+        nameTooLong: 'Nama maksimal 40 karakter.',
+        messageRequired: 'Tulis pesan dulu sebelum mengirim.',
+        messageTooLong: 'Komentar maksimal 1000 karakter.',
+        loadFailed: 'Gagal memuat komentar saat ini.',
+        sendFailed: 'Komentar gagal terkirim. Coba lagi sebentar.',
+        deleteFailed: 'Gagal menghapus pesan.',
+        quotaExceeded: 'Batas harian database tercapai—reset besok (tengah malam Pacific).',
+        generic: 'Periksa kembali nama dan pesanmu lalu coba lagi.',
+      },
     },
     contact: {
       copyEmail: 'Salin email',

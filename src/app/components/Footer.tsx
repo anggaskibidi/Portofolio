@@ -27,6 +27,7 @@ export function Footer({lang}: FooterProps) {
           <a href="#experience">{copy.nav.experience}</a>
           <a href="#certificates">{copy.nav.certificates}</a>
           <a href="#skills">{copy.nav.skills}</a>
+          <a href="#guestbook">{copy.nav.guestbook}</a>
           <a href="#contact">{copy.nav.contact}</a>
         </nav>
 
