@@ -29,13 +29,10 @@ import {
   isQuotaExceededError,
   isVerifiedOwner,
   OperationType,
-  signInOwnerWithGoogle,
   signOutOwner,
 } from '../lib/firebase';
 import {
   formatGuestbookDate,
-  getAvatarInitial,
-  getAvatarTone,
   getRemainingCooldownSeconds,
   groupGuestbookEntries,
   GUESTBOOK_QUERY_LIMIT,
@@ -72,7 +69,6 @@ export function GuestbookSection({lang}: GuestbookSectionProps) {
 
   const [user, setUser] = useState<User | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
-  const [authNotice, setAuthNotice] = useState<string | null>(null);
 
   const [cooldownSeconds, setCooldownSeconds] = useState<number>(() =>
     getRemainingCooldownSeconds(),
@@ -85,7 +81,6 @@ export function GuestbookSection({lang}: GuestbookSectionProps) {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       if (currentUser && isVerifiedOwner(currentUser)) {
-        setAuthNotice(null);
         setVisitorName((prev) => prev.trim() || 'Angga');
       }
     });
@@ -261,28 +256,10 @@ export function GuestbookSection({lang}: GuestbookSectionProps) {
     }
   };
 
-  const handleOwnerSignIn = async () => {
-    setAuthBusy(true);
-    setAuthNotice(null);
-    try {
-      const signedInUser = await signInOwnerWithGoogle();
-      if (!isVerifiedOwner(signedInUser)) {
-        setAuthNotice(copy.owner.notAuthorized);
-      } else {
-        setAuthNotice(null);
-      }
-    } catch {
-      setAuthNotice(copy.owner.signInCancelled);
-    } finally {
-      setAuthBusy(false);
-    }
-  };
-
   const handleOwnerSignOut = async () => {
     setAuthBusy(true);
     try {
       await signOutOwner();
-      setAuthNotice(null);
       setConfirmDeleteId(null);
     } finally {
       setAuthBusy(false);
@@ -326,8 +303,8 @@ export function GuestbookSection({lang}: GuestbookSectionProps) {
             variant="primary"
           />
 
-          <div className="gb-owner-bar">
-            {isOwnerSession ? (
+          {isOwnerSession && (
+            <div className="gb-owner-bar">
               <div className="gb-owner-active">
                 <span className="gb-owner-status">
                   <ShieldCheck size={14} aria-hidden="true" />
@@ -345,44 +322,8 @@ export function GuestbookSection({lang}: GuestbookSectionProps) {
                   <span>{copy.owner.signOut}</span>
                 </button>
               </div>
-            ) : (
-              <div className="gb-owner-idle">
-                <button
-                  type="button"
-                  className="gb-owner-btn"
-                  onClick={() => {
-                    void handleOwnerSignIn();
-                  }}
-                  disabled={authBusy}
-                >
-                  <ShieldCheck size={13} aria-hidden="true" />
-                  <span>
-                    {user && !isOwnerSession
-                      ? copy.owner.switchAccount
-                      : copy.owner.signIn}
-                  </span>
-                </button>
-                {user && !isOwnerSession && (
-                  <button
-                    type="button"
-                    className="gb-owner-btn"
-                    onClick={() => {
-                      void handleOwnerSignOut();
-                    }}
-                    disabled={authBusy}
-                  >
-                    <LogOut size={13} aria-hidden="true" />
-                    <span>{copy.owner.signOut}</span>
-                  </button>
-                )}
-              </div>
-            )}
-            {authNotice && (
-              <p className="gb-owner-notice" role="status">
-                {authNotice}
-              </p>
-            )}
-          </div>
+            </div>
+          )}
         </aside>
 
         <div className="gb-feed-card rv">
@@ -406,7 +347,6 @@ export function GuestbookSection({lang}: GuestbookSectionProps) {
             <div className="gb-skeleton-list" aria-busy="true">
               {[0, 1, 2].map((key) => (
                 <div className="gb-skeleton-row" key={key}>
-                  <span className="gb-skeleton-avatar" />
                   <div className="gb-skeleton-lines">
                     <span className="gb-skeleton-bar short" />
                     <span className="gb-skeleton-bar long" />
@@ -437,14 +377,9 @@ export function GuestbookSection({lang}: GuestbookSectionProps) {
 
                 return (
                   <li className="gb-thread-item" key={root.id}>
-                    <div className="gb-entry">
-                      <span
-                        className={`gb-avatar gb-tone-${getAvatarTone(root.name, root.isOwner)}`}
-                        aria-hidden="true"
-                      >
-                        {getAvatarInitial(root.name)}
-                      </span>
-
+                    <div
+                      className={`gb-entry${root.isOwner ? ' is-owner' : ''}`}
+                    >
                       <div className="gb-entry-body">
                         <div className="gb-entry-meta">
                           <span className="gb-entry-name">{root.name}</span>

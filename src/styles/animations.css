@@ -418,25 +418,58 @@ html.is-lang-entering .cert-dialog-flow {
   }
 }
 
-/* Certificates: Diagonal Deal Reveal & Horizontal Ribbon Modal */
-.cert-card.rv:not(.in) {
-  opacity: 0;
-  transform: translate3d(-18px, 34px, 0) rotate(-3deg) scale(0.94);
-  filter: blur(3px);
+/* Certificates: Idle Levitation, Breathing Sides & Ambient Gloss */
+@keyframes certIdleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(0.45deg);
+  }
 }
 
-.cert-card.rv.in {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  filter: blur(0);
-  transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s,
-    box-shadow 0.35s,
-    background 0.4s;
-  transition-delay: calc(var(--i, 0) * 110ms);
+@keyframes certIdleSideLeft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translate3d(-4px, -6px, 0) rotate(0.3deg);
+  }
+}
+
+@keyframes certIdleSideRight {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0.6deg);
+  }
+  50% {
+    transform: translate3d(4px, -6px, 0) rotate(-0.3deg);
+  }
+}
+
+@keyframes certAmbientGloss {
+  0%,
+  62% {
+    transform: translate3d(-70%, 0, 0);
+  }
+  88%,
+  100% {
+    transform: translate3d(70%, 0, 0);
+  }
+}
+
+@keyframes certSealBreath {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 10px 22px -12px rgba(40, 49, 40, 0.32);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 14px 28px -12px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
 }
 
 @keyframes certModalEnter {
